@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>What is QClaw? Tencent's Local AI Assistant Explained | QClaw Hub</title>
+<meta content="QClaw is Tencent's locally-deployed AI assistant based on OpenClaw. Runs on your computer with native WeChat/QQ integration, data stays local. Full breakdown and who it's for." name="description"/>
+<meta content="index, follow" name="robots"/>
+<meta content="What is QClaw? Tencent's Local AI Assistant Explained | QClaw Hub" property="og:title"/><meta content="article" property="og:type"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What is QClaw?","url":"https://qclawhub.net/en/what-is-qclaw.html","inLanguage":"en","publisher":{"@type":"Organization","name":"QClaw Hub","url":"https://qclawhub.net"}}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-JHX7JYCPCM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-JHX7JYCPCM");</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>    :root {
+      --bg:#050c18;--bg2:#071221;--surface:#0d1f35;--surface2:#112740;
+      --accent:#00d4ff;--accent-dim:rgba(0,212,255,0.12);--accent-glow:rgba(0,212,255,0.3);
+      --text:#e8f4fc;--text2:#7fa8c4;--text3:#3d6880;
+      --border:rgba(0,212,255,0.14);--green:#00e676;--red:#ff4d6d;--max:900px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.7;overflow-x:hidden;}
+    .bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;
+      background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);
+      background-size:64px 64px;mask-image:radial-gradient(ellipse 100% 60% at 50% 0%,black 30%,transparent 80%);}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;background:rgba(5,12,24,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;}
+    .nav-inner{width:100%;max-width:1100px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-family:'Space Mono',monospace;font-size:1.05rem;color:var(--accent);text-decoration:none;}
+    .nav-logo span{color:var(--text2);}
+    .nav-links{display:flex;gap:1.75rem;list-style:none;}
+    .nav-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;transition:color 0.2s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:0.75rem;}
+    .nav-btn{font-family:'Space Mono',monospace;font-size:0.73rem;background:var(--accent-dim);color:var(--accent);border:1px solid var(--border);padding:6px 14px;border-radius:20px;text-decoration:none;}
+    .lang-switch{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--text3);text-decoration:none;padding:5px 10px;border:1px solid var(--text3);border-radius:20px;transition:all 0.2s;}
+    .lang-switch:hover{color:var(--accent);border-color:var(--accent);}
+    .container{max-width:var(--max);margin:0 auto;padding:0 2rem;position:relative;z-index:1;}
+    .page-header{padding:120px 0 56px;text-align:center;}
+    .page-label{font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--accent);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:1rem;display:block;}
+    .page-header h1{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;line-height:1.15;margin-bottom:1rem;}
+    .page-header p{color:var(--text2);font-size:1.05rem;max-width:580px;margin:0 auto;line-height:1.8;}
+    .content{padding-bottom:80px;}
+    .sec{margin-bottom:2.75rem;}
+    .sec h2{font-size:1.2rem;font-weight:800;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.75rem;}
+    .sec-badge{font-family:'Space Mono',monospace;font-size:0.66rem;color:var(--accent);background:var(--accent-dim);border:1px solid var(--border);padding:3px 10px;border-radius:20px;}
+    .prose{color:var(--text2);font-size:0.93rem;line-height:1.9;}
+    .prose p{margin-bottom:0.9rem;}.prose strong{color:var(--text);}.prose a{color:var(--accent);text-decoration:none;}
+    .verdict{background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:1.75rem 2rem;margin-bottom:2.5rem;}
+    .verdict h2{font-size:1rem;font-weight:800;color:var(--accent);margin-bottom:0.75rem;font-family:'Space Mono',monospace;}
+    .verdict p{color:var(--text2);font-size:0.93rem;line-height:1.85;}.verdict strong{color:var(--text);}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.25rem 0;}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;}
+    .card h3{font-size:0.9rem;font-weight:700;margin-bottom:0.4rem;}.card p{font-size:0.82rem;color:var(--text2);line-height:1.65;}
+    .card-icon{font-size:1.5rem;display:block;margin-bottom:0.5rem;}
+    .cmp-table{width:100%;border-collapse:collapse;font-size:0.87rem;margin:1.25rem 0;}
+    .cmp-table th{text-align:left;padding:10px 14px;font-weight:600;border-bottom:2px solid var(--border);}
+    .cmp-table th.col-b{color:var(--accent);}
+    .cmp-table td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--text2);vertical-align:middle;}
+    .cmp-table tr:last-child td{border-bottom:none;}
+    .cmp-table td:first-child{color:var(--text3);font-size:0.8rem;}
+    .cmp-table td.col-b{color:var(--text);}
+    .tag-y{display:inline-block;background:rgba(0,230,118,0.1);color:#00e676;padding:2px 8px;border-radius:4px;font-size:0.77rem;}
+    .tag-n{display:inline-block;background:rgba(255,77,109,0.1);color:#ff4d6d;padding:2px 8px;border-radius:4px;font-size:0.77rem;}
+    .checklist{list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin:1rem 0;}
+    .checklist li{display:flex;align-items:flex-start;gap:0.75rem;font-size:0.9rem;color:var(--text2);}
+    .checklist li::before{content:'✓';color:var(--accent);font-family:'Space Mono',monospace;font-size:0.78rem;flex-shrink:0;margin-top:0.18rem;}
+    .tip{background:var(--accent-dim);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;padding:1rem 1.25rem;margin:1.25rem 0;font-size:0.88rem;color:var(--text2);line-height:1.7;}
+    .tip strong{color:var(--accent);}
+    .notice{background:rgba(255,77,109,0.07);border:1px solid rgba(255,77,109,0.2);border-left:3px solid #ff4d6d;border-radius:6px;padding:0.9rem 1.2rem;margin:1.25rem 0;font-size:0.87rem;color:var(--text2);line-height:1.7;}
+    .faq-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:0.75rem;}
+    .faq-q{padding:1.25rem 1.5rem;font-weight:700;font-size:0.93rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+    .faq-q:hover{color:var(--accent);cursor:pointer;}.faq-icon{font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--accent);}
+    .faq-a{padding:1rem 1.5rem 1.25rem;font-size:0.9rem;color:var(--text2);line-height:1.85;border-top:1px solid var(--border);}
+    .faq-a strong{color:var(--text);}.faq-a a{color:var(--accent);text-decoration:none;}
+    .steps{display:flex;flex-direction:column;gap:0;}
+    .step{display:grid;grid-template-columns:60px 1fr;gap:1.5rem;padding:1.75rem 0;border-bottom:1px solid var(--border);}
+    .step:last-child{border-bottom:none;}
+    .step-num{width:48px;height:48px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--accent);flex-shrink:0;}
+    .step-body h3{font-size:1rem;font-weight:700;margin-bottom:0.5rem;}
+    .step-body p{font-size:0.88rem;color:var(--text2);line-height:1.8;}
+    .btn-p{display:inline-flex;align-items:center;gap:0.5rem;background:var(--accent);color:#000;padding:12px 24px;border-radius:6px;font-weight:700;font-size:0.88rem;text-decoration:none;box-shadow:0 0 20px var(--accent-glow);transition:all 0.2s;}
+    .btn-p:hover{transform:translateY(-2px);}
+    .btn-o{display:inline-flex;align-items:center;gap:0.5rem;background:transparent;color:var(--text);padding:12px 24px;border-radius:6px;font-weight:500;font-size:0.88rem;text-decoration:none;border:1px solid var(--border);transition:all 0.2s;}
+    .btn-o:hover{border-color:var(--accent);color:var(--accent);}
+    .cta-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;}
+    .page-nav{display:flex;justify-content:space-between;padding:2rem 0;border-top:1px solid var(--border);margin-top:2rem;flex-wrap:wrap;gap:1rem;}
+    .page-nav a{color:var(--text2);text-decoration:none;font-size:0.87rem;transition:color 0.2s;}
+    .page-nav a:hover{color:var(--accent);}
+    footer{border-top:1px solid var(--border);padding:2.5rem 0;position:relative;z-index:1;}
+    .footer-inner{max-width:1100px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;}
+    .footer-logo{font-family:'Space Mono',monospace;color:var(--accent);font-size:1rem;}
+    .footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;}
+    .footer-links a{font-size:0.82rem;color:var(--text3);text-decoration:none;}.footer-links a:hover{color:var(--accent);}
+    .eco-links{display:flex;gap:0.75rem;}
+    .eco-link{font-size:0.78rem;color:var(--text3);text-decoration:none;padding:4px 10px;border:1px solid var(--text3);border-radius:4px;}.eco-link:hover{color:var(--accent);border-color:var(--accent);}
+    .footer-copy{font-size:0.75rem;color:var(--text3);text-align:center;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);}
+    @media(max-width:680px){.cards{grid-template-columns:1fr;}.cmp-table{font-size:0.78rem;}.nav-links{display:none;}.step{grid-template-columns:1fr;}}
+</style>
+<link href="https://qclawhub.net/en/what-is-qclaw.html" rel="canonical"/><link href="https://qclawhub.net/what-is-qclaw.html" hreflang="zh-CN" rel="alternate"/><link href="https://qclawhub.net/en/what-is-qclaw.html" hreflang="en" rel="alternate"/><link href="https://qclawhub.net/what-is-qclaw.html" hreflang="x-default" rel="alternate"/><link href="/favicon.ico" rel="icon" sizes="32x32" type="image/x-icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" type="image/png"/><link href="/site.webmanifest" rel="manifest"/><meta content="QClaw is Tencent's locally-deployed AI assistant based on OpenClaw. Runs on your computer with native WeChat/QQ integration, data stays local. Full breakdown and who it's for." property="og:description"/><meta content="https://qclawhub.net/en/what-is-qclaw.html" property="og:url"/><meta content="https://qclawhub.net/assets/og-cover.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="What is QClaw? Tencent's Local AI Assistant Explained | QClaw Hub" name="twitter:title"/><meta content="QClaw is Tencent's locally-deployed AI assistant based on OpenClaw. Runs on your computer with native WeChat/QQ integration, data stays local. Full breakdown and who it's for." name="twitter:description"/><meta content="https://qclawhub.net/assets/og-cover.jpg" name="twitter:image"/></head>
+<body>
+<div class="bg-grid"></div>
+<nav><div class="nav-inner"><a class="nav-logo" href="/en/index.html">QClaw<span>Hub.net</span></a>
+<ul class="nav-links"><li><a href="/en/what-is-qclaw.html">What is</a></li><li><a href="/en/getting-started.html">Quick Start</a></li><li><a href="/en/guide.html">Guide</a></li><li><a href="/en/faq.html">FAQ</a></li><li><a href="/en/use-cases.html">Use Cases</a></li><li><a href="/en/links.html">Resources</a></li></ul>
+<div class="nav-right">
+<a class="nav-btn" href="https://qclaw.qq.com/">Download</a>
+<div id="langMenu-en" style="position:relative;display:inline-block;margin-left:0.5rem;"><button onclick="document.getElementById('langDrop-en').style.display=document.getElementById('langDrop-en').style.display==='block'?'none':'block'" style="font-family:'Space Mono',monospace;font-size:0.73rem;background:var(--accent-dim);color:var(--accent);border:1px solid var(--border);padding:6px 14px;border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:4px;">🌐 EN <span style="font-size:0.6rem;">▾</span></button><div id="langDrop-en" style="display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;min-width:110px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,0.4);"><a href="/what-is-qclaw.html" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--text2);text-decoration:none;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text2)'">🇨🇳 中文</a><a href="#" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--accent);text-decoration:none;background:var(--accent-dim);" onclick="return false;">🇬🇧 English</a></div></div><script>document.addEventListener('click',function(e){var m=document.getElementById('langMenu-en');if(m&&!m.contains(e.target)){var d=document.getElementById('langDrop-en');if(d)d.style.display='none';}});</script>
+</div></div></nav>
+<div class="container">
+<div class="page-header">
+<span class="page-label">// What is QClaw</span>
+<h1>What is QClaw?</h1>
+<p>QClaw is Tencent's locally-deployed AI assistant — it runs on your computer, connects to WeChat natively, and keeps all your data local. Here's everything you need to know.</p>
+</div>
+<div class="content">
+<div class="verdict">
+<h2>// One-line answer</h2>
+<p><strong>QClaw is Tencent PC Manager's locally-deployed AI assistant</strong>, built on the open-source OpenClaw framework. It runs on your own machine, integrates natively with WeChat and QQ, and stores all data locally — no cloud uploads required. Best for heavy WeChat/QQ users who prioritise data privacy. For smartphone-first use, consider DuClaw. For multi-device cloud sync, consider ArkClaw.</p>
+</div>
+<div class="sec">
+<h2><span class="sec-badge">Background</span> OpenClaw vs QClaw</h2>
+<div class="prose">
+<p><strong>OpenClaw</strong> is the open-source AI agent framework that took off in early 2026. It lets a large language model actually <em>operate</em> your computer — opening files, controlling browsers, running commands — not just generate text. The original requires terminal setup, your own API keys, and manual configuration.</p>
+<p><strong>QClaw</strong> is Tencent PC Manager's production-ready version: they packaged the runtime, bundled Chinese AI models (Kimi, MiniMax, DeepSeek), created one-click installers for Windows and Mac, and built direct WeChat/QQ channels on top. No terminal required.</p>
+<p>Think of it this way: OpenClaw is the engine. QClaw is the fully assembled car — Chinese dashboard, WeChat already wired in, no assembly needed.</p>
+</div>
+</div>
+<div class="sec">
+<h2><span class="sec-badge">Core features</span> What QClaw actually does</h2>
+<div class="cards">
+<div class="card"><span class="card-icon">💬</span><h3>WeChat &amp; QQ remote control</h3><p>Send a WeChat message from your phone, and QClaw executes tasks on your desktop in real time — file operations, browser control, anything you configure.</p></div>
+<div class="card"><span class="card-icon">📁</span><h3>Local file management</h3><p>Organise, summarise, rename, or search files using natural language. Reads and writes directly to your local filesystem.</p></div>
+<div class="card"><span class="card-icon">🧠</span><h3>Persistent memory</h3><p>Remembers your preferences and work patterns across sessions — adapts to you over time rather than starting fresh every conversation.</p></div>
+<div class="card"><span class="card-icon">⚙️</span><h3>Skill ecosystem</h3><p>Install capability packs from the Skill marketplace: writing, coding, productivity, social media — Chinese-language search supported.</p></div>
+</div>
+</div>
+<div class="sec">
+<h2><span class="sec-badge">Right fit?</span> Who should use QClaw</h2>
+<div class="cards">
+<div class="card"><h3>✅ Great fit if you —</h3><p>Use WeChat or QQ heavily · Want all data on your own machine · Need a no-terminal install · Prefer a Chinese-first desktop AI assistant</p></div>
+<div class="card"><h3>⚡ Consider alternatives if —</h3><p>Primarily on smartphone → <a href="https://duclawhub.com/en/index.html">DuClaw</a><br/>Need multi-device cloud sync → <a href="https://arkclawhub.com/en/index.html">ArkClaw</a><br/>Want full code-level customisation → OpenClaw (GitHub)</p></div>
+</div>
+</div>
+<div class="sec">
+<h2><span class="sec-badge">Current status</span> Beta availability</h2>
+<div class="prose">
+<p>QClaw is currently in invite-only beta under Tencent PC Manager. Features, pricing, and availability are subject to change. All content on this site is based on publicly available information — treat the official channels as authoritative.</p>
+<div class="tip"><strong>Want to try it?</strong> Visit <a href="https://qclaw.qq.com/">qclaw.qq.com</a> to apply for beta access, or read the <a href="/en/getting-started.html">5-minute quick-start guide</a>.</div>
+</div>
+</div>
+<div class="page-nav">
+<a href="/en/index.html">← Home</a>
+<a href="/en/getting-started.html">Quick Start →</a>
+</div>
+</div>
+</div>
+<footer>
+<div class="container"><div class="footer-inner"><div class="footer-logo">QClawHub.net</div>
+<div class="footer-links"><a href="/en/index.html">Home</a><a href="/en/what-is-qclaw.html">What is</a><a href="/en/getting-started.html">Quick Start</a><a href="/en/guide.html">Guide</a><a href="/en/faq.html">FAQ</a><a href="/en/use-cases.html">Use Cases</a><a href="/en/links.html">Resources</a><a href="/en/qclaw-vs-openclaw.html">Compare OpenClaw</a><a href="/en/common-mistakes.html">Common Mistakes</a><a href="/en/updates.html">Updates</a><a href="/en/about-qclawhub.html">About</a><a href="/en/contact.html">Contact</a></div><div class="eco-links"><a class="eco-link" href="https://duclawhub.com/en/index.html">DuClaw →</a><a class="eco-link" href="https://arkclawhub.com/en/index.html">ArkClaw →</a></div></div><p class="footer-copy">© 2026 QClaw Hub · Community-curated resource, not an official site · Last updated March 2026</p><p style="font-size:0.75rem;color:var(--text3);text-align:center;margin-top:0.5rem;">Content is based on public information and practical usage scenarios. Product capabilities may change by version.</p></div>
+</footer>
+</body></html>

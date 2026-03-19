@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QClaw 常见问题 FAQ · 报错解决 | QClaw Hub</title>
+<meta content="QClaw 使用中最常见的问题汇总：QClawHub是官方吗、安装失败怎么办、微信接入不了、Skill怎么用，由帖吧吧主持续整理更新。" name="description"/>
+<meta content="QClaw FAQ,QClaw常见问题,QClaw报错,QClaw安装失败,QClaw微信接入,QClawhub是官方吗" name="keywords"/>
+<meta content="index, follow" name="robots"/>
+<meta content="QClaw 常见问题 FAQ · 报错解决 | QClaw Hub" property="og:title"/>
+<meta content="article" property="og:type"/>
+<meta content="https://qclawhub.net/faq.html" property="og:url"/>
+<script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"QClawHub 是腾讯官方网站吗？","acceptedAnswer":{"@type":"Answer","text":"不是。QClawHub 是民间社区站，由 QClaw 帖吧吧主和微博超话主持人运营，非腾讯官方。官方网站是 qclaw.qq.com。"}},{"@type":"Question","name":"QClaw 和 OpenClaw 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"QClaw 是腾讯基于 OpenClaw 深度本地化的版本，主要增加了微信/QQ 接入、中文界面优先、本地部署一键安装等功能。"}},{"@type":"Question","name":"QClaw 安全吗？数据会上传吗？","acceptedAnswer":{"@type":"Answer","text":"QClaw 是本地部署方案，你的对话记忆和文件全部存在本地，不会上传腾讯服务器。"}}]}
+  </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg: #050c18; --bg2: #071221; --surface: #0d1f35; --surface2: #112740;
+      --accent: #00d4ff; --accent-dim: rgba(0,212,255,0.12); --accent-glow: rgba(0,212,255,0.3);
+      --text: #e8f4fc; --text2: #7fa8c4; --text3: #3d6880;
+      --border: rgba(0,212,255,0.14); --green: #00e676; --red: #ff4d6d;
+      --max: 860px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Noto Sans SC', sans-serif; line-height: 1.7; overflow-x: hidden; }
+    .bg-grid { position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 100% 60% at 50% 0%, black 30%, transparent 80%); }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px; background: rgba(5,12,24,0.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+    .nav-inner { width: 100%; max-width: 1100px; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Space Mono', monospace; font-size: 1.05rem; color: var(--accent); text-decoration: none; }
+    .nav-logo span { color: var(--text2); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--text2); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-btn { font-family: 'Space Mono', monospace; font-size: 0.75rem; background: var(--accent-dim); color: var(--accent); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; text-decoration: none; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+    .page-header { padding: 120px 0 60px; text-align: center; }
+    .page-label { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1rem; display: block; }
+    .page-header h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1.15; margin-bottom: 1rem; }
+    .page-header p { color: var(--text2); font-size: 1.05rem; max-width: 560px; margin: 0 auto; line-height: 1.8; }
+    .content { padding-bottom: 80px; }
+
+    /* FAQ Category */
+    .faq-cat { margin-bottom: 3rem; }
+    .faq-cat-title { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.75rem; }
+    .faq-cat-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* FAQ Item */
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.75rem; background: var(--surface); overflow: hidden; }
+    .faq-q { padding: 1.25rem 1.5rem; font-weight: 700; font-size: 0.95rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .faq-q:hover { color: var(--accent); }
+    .faq-icon { font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--accent); flex-shrink: 0; }
+    .faq-a { padding: 0 1.5rem 1.25rem; font-size: 0.9rem; color: var(--text2); line-height: 1.85; border-top: 1px solid var(--border); padding-top: 1rem; }
+    .faq-a a { color: var(--accent); text-decoration: none; }
+    .faq-a strong { color: var(--text); }
+
+    .tip { background: var(--accent-dim); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.5rem 0; font-size: 0.88rem; color: var(--text2); line-height: 1.7; }
+    .tip strong { color: var(--accent); }
+
+    .page-nav { display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; border-top: 1px solid var(--border); margin-top: 2rem; }
+    .page-nav a { color: var(--text2); text-decoration: none; font-size: 0.88rem; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
+    .page-nav a:hover { color: var(--accent); }
+
+    footer { border-top: 1px solid var(--border); padding: 2.5rem 0; position: relative; z-index: 1; }
+    
+    
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.83rem; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    
+    
+    
+    @media (max-width: 600px) { .nav-links { display: none; } }
+  
+    footer { border-top: 1px solid var(--border); padding: 3rem 0 2rem; position: relative; z-index: 1; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .footer-logo { font-family: 'Space Mono', monospace; color: var(--accent); font-size: 1rem; }
+    .footer-nav { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-nav a { font-size: 0.83rem; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--accent); }
+    .eco-links { display: flex; gap: 0.75rem; }
+    .eco-link { font-size: 0.78rem; color: var(--text3); text-decoration: none; padding: 4px 12px; border: 1px solid var(--text3); border-radius: 4px; transition: all 0.2s; }
+    .eco-link:hover { color: var(--accent); border-color: var(--accent); }
+    .footer-copy { font-size: 0.78rem; color: var(--text3); text-align: center; }
+
+  </style>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-JHX7JYCPCM"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JHX7JYCPCM');
+  </script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"QClawHub 是腾讯官方网站吗？","acceptedAnswer":{"@type":"Answer","text":"不是。QClawHub.net 是民间社区站，由帖吧吧主和微博超话主持人运营，非腾讯官方。腾讯官网是 qclaw.qq.com。"}},
+      {"@type":"Question","name":"QClaw 和 OpenClaw 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"QClaw 是腾讯基于 OpenClaw 深度本地化的版本，增加了微信/QQ原生接入、中文界面优先、一键安装、全本地数据存储。"}},
+      {"@type":"Question","name":"QClaw 安全吗？数据会上传吗？","acceptedAnswer":{"@type":"Answer","text":"QClaw 是本地部署方案，数据全部存在本地电脑，不会上传腾讯服务器。"}},
+      {"@type":"Question","name":"QClaw、DuClaw、ArkClaw 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"QClaw是腾讯本地部署版，接入微信QQ；DuClaw是百度手机端版，红手指Operator操控App；ArkClaw是字节云端版，多设备同步7×24在线。"}}
+    ]
+  }
+  </script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"首页","item":"https://qclawhub.net/"},
+      {"@type":"ListItem","position":2,"name":"FAQ","item":"https://qclawhub.net/faq.html"}
+    ]
+  }
+  </script>
+<link href="https://qclawhub.net/faq.html" rel="canonical"/><link href="https://qclawhub.net/faq.html" hreflang="zh-CN" rel="alternate"/><link href="https://qclawhub.net/en/faq.html" hreflang="en" rel="alternate"/><link href="https://qclawhub.net/faq.html" hreflang="x-default" rel="alternate"/><link href="/favicon.ico" rel="icon" sizes="32x32" type="image/x-icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" type="image/png"/><link href="/site.webmanifest" rel="manifest"/><meta content="QClaw 使用中最常见的问题汇总：QClawHub是官方吗、安装失败怎么办、微信接入不了、Skill怎么用，由帖吧吧主持续整理更新。" property="og:description"/><meta content="https://qclawhub.net/assets/og-cover.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="QClaw 常见问题 FAQ · 报错解决 | QClaw Hub" name="twitter:title"/><meta content="QClaw 使用中最常见的问题汇总：QClawHub是官方吗、安装失败怎么办、微信接入不了、Skill怎么用，由帖吧吧主持续整理更新。" name="twitter:description"/><meta content="https://qclawhub.net/assets/og-cover.jpg" name="twitter:image"/></head>
+<body>
+<div class="bg-grid"></div>
+<nav>
+<div class="nav-inner">
+<a class="nav-logo" href="/">QClaw<span>Hub.net</span></a>
+<ul class="nav-links"><li><a href="/what-is-qclaw.html">是什么</a></li><li><a href="/getting-started.html">快速开始</a></li><li><a href="/guide.html">指南</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/use-cases.html">场景</a></li><li><a href="/links.html">资源</a></li></ul>
+<a class="nav-btn" href="https://qclaw.qq.com/">立即下载</a>
+<div id="langMenu-q" style="position:relative;display:inline-block;margin-left:0.5rem;"><button onclick="document.getElementById('langDrop-q').style.display=document.getElementById('langDrop-q').style.display==='block'?'none':'block'" style="font-family:'Space Mono',monospace;font-size:0.73rem;background:var(--accent-dim);color:var(--accent);border:1px solid var(--border);padding:6px 14px;border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:4px;">🌐 中文 <span style="font-size:0.6rem;">▾</span></button><div id="langDrop-q" style="display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;min-width:110px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,0.4);"><a href="/" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--accent);text-decoration:none;background:var(--accent-dim);">🇨🇳 中文</a><a href="/en/faq.html" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--text2);text-decoration:none;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text2)'">🇬🇧 English</a></div></div><script>document.addEventListener('click',function(e){var m=document.getElementById('langMenu-q');if(m&&!m.contains(e.target)){var d=document.getElementById('langDrop-q');if(d)d.style.display='none';}});</script>
+</div>
+</nav>
+<div class="container">
+<div class="page-header">
+<span class="page-label">// FAQ</span>
+<h1>常见问题解答</h1>
+<p>使用 QClaw 遇到的问题，大概率这里都有答案。由帖吧吧主持续整理更新。</p>
+</div>
+<div class="content">
+<div class="faq-cat">
+<div class="faq-cat-title">关于 QClawHub 和 QClaw</div>
+<div class="faq-item">
+<div class="faq-q">QClawHub 是腾讯官方网站吗？<span class="faq-icon">+</span></div>
+<div class="faq-a">不是。QClawHub.net 是<strong>民间社区站</strong>，由 QClaw 帖吧吧主和微博超话主持人运营，内容真实但与腾讯官方无关。腾讯 QClaw 官网是 <a href="https://qclaw.qq.com/" target="_blank">qclaw.qq.com</a>。</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">QClaw 和 OpenClaw 有什么区别？<span class="faq-icon">+</span></div>
+<div class="faq-a">QClaw 是腾讯基于 OpenClaw 深度本地化的版本，主要增加了：<strong>微信/QQ 原生接入</strong>、中文界面优先、一键安装（无需命令行）、全本地数据存储。如果你是微信重度用户，QClaw 比原版体验好很多。</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">QClaw、DuClaw、ArkClaw 有什么区别，我该选哪个？<span class="faq-icon">+</span></div>
+<div class="faq-a"><strong>QClaw（腾讯）</strong>：本地部署，接入微信QQ，数据不出门，适合重度微信用户。<br/><strong>DuClaw（百度）</strong>：手机端优先，红手指Operator操控App，适合主要用手机的用户。<br/><strong>ArkClaw（字节）</strong>：云端托管，多设备同步，7×24在线，适合需要稳定在线的用户。</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">QClaw 安全吗？我的数据会被上传吗？<span class="faq-icon">+</span></div>
+<div class="faq-a">QClaw 是<strong>本地部署方案</strong>，你的对话记忆、文件、配置全部存在本地电脑，不会上传腾讯服务器。这也是很多人选择 QClaw 而不是云端方案的主要原因。</div>
+</div>
+</div>
+<div class="faq-cat">
+<div class="faq-cat-title">安装和配置问题</div>
+<div class="faq-item">
+<div class="faq-q">QClaw 目前开放下载了吗？<span class="faq-icon">+</span></div>
+<div class="faq-a">QClaw 目前处于<strong>邀请制内测阶段</strong>，可以前往官网 <a href="https://qclaw.qq.com/" target="_blank">qclaw.qq.com</a> 申请内测资格，或关注微博超话获取最新开放动态。</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">安装包下载后打不开 / 安装失败怎么办？<span class="faq-icon">+</span></div>
+<div class="faq-a">常见原因和解决方法：<br/>• <strong>Mac 提示"无法打开"</strong>：系统偏好设置 → 安全性 → 允许打开<br/>• <strong>Windows 被杀毒软件拦截</strong>：临时关闭杀毒软件再安装<br/>• <strong>安装包损坏</strong>：重新从官网下载<br/>如果以上都不行，微信联系 <strong>QclawHQ</strong> 获取协助。</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">微信接入一直失败，扫码没反应怎么办？<span class="faq-icon">+</span></div>
+<div class="faq-a">尝试以下步骤：<br/>• 确保手机微信版本是最新的<br/>• 退出 QClaw 重新打开，再次扫码<br/>• 检查电脑网络是否正常<br/>• 检查微信是否开启了相关权限<br/>仍然不行可以联系微信 <strong>QclawHQ</strong> 远程协助。</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">QClaw 对电脑配置有什么要求？<span class="faq-icon">+</span></div>
+<div class="faq-a">QClaw 支持 Windows 10 及以上、macOS 11 及以上。对配置要求不高，普通家用电脑基本都能流畅运行。如果本地模型加载慢，可以切换使用在线模型。</div>
+</div>
+</div>
+<div class="faq-cat">
+<div class="faq-cat-title">使用和 Skill 问题</div>
+<div class="faq-item">
+<div class="faq-q">Skill 是什么？怎么安装？<span class="faq-icon">+</span></div>
+<div class="faq-a">Skill 是 QClaw 的扩展能力包，类似手机 App，让龙虾掌握特定领域的技能。在 QClaw 内置的 Skill 市场搜索你需要的类型（效率/写作/代码/自媒体），点安装，安装后在对话中直接呼叫即可。</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">QClaw 怎么让它帮我干具体的事？<span class="faq-icon">+</span></div>
+<div class="faq-a">直接用自然语言描述你想做的事，越具体效果越好。例如：<br/>• ✅ "帮我把桌面上的.docx文件按月份整理到对应文件夹"<br/>• ❌ "帮我整理文件"（太模糊）<br/>通过微信发指令和在电脑上直接说效果一样。</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">QClaw 响应很慢怎么办？<span class="faq-icon">+</span></div>
+<div class="faq-a">响应慢通常是本地模型加载问题：<br/>• 尝试在设置里切换到<strong>在线模型</strong>，速度会快很多<br/>• 检查电脑内存占用是否过高<br/>• 重启 QClaw 清除缓存</div>
+</div>
+</div>
+<div class="faq-cat">
+<div class="faq-cat-title">社区和支持</div>
+<div class="faq-item">
+<div class="faq-q">遇到问题去哪里问？<span class="faq-icon">+</span></div>
+<div class="faq-a">三个渠道：<br/>• <strong>QClaw 帖吧</strong>：发帖提问，社区用户和吧主都会回答<br/>• <strong>微博超话</strong>：@超话主持人，资讯和问题都可以<br/>• <strong>微信 QclawHQ</strong>：需要一对一协助的问题，包括代装服务</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">QClawHub 提供哪些服务？<span class="faq-icon">+</span></div>
+<div class="faq-a">目前提供：<br/>• <strong>部署协助</strong>：帮你安装、配置、接入微信QQ，一次搞定<br/>• <strong>新手 Skill 包</strong>：30个高频场景Skill模板，装好即用<br/>• <strong>龙虾观察室</strong>：内部社群，生态资讯和玩法每日分享<br/>联系微信 <strong>QclawHQ</strong> 了解详情。</div>
+</div>
+</div>
+<div class="tip"><strong>还有问题没找到答案？</strong> 去 <a href="https://tieba.baidu.com/f?kw=qclaw" style="color:var(--accent)">QClaw 帖吧</a> 发帖提问，或者微信联系 <strong>QclawHQ</strong> 直接问我们。</div>
+<div class="page-nav">
+<a href="/guide.html">← 使用指南</a>
+<a href="/links.html">资源入口 →</a>
+</div>
+</div>
+</div>
+<footer>
+<div class="container">
+<div class="footer-inner">
+<div class="footer-logo">QClawHub.net</div>
+<ul class="footer-nav"><li><a href="/">首页</a></li><li><a href="/what-is-qclaw.html">是什么</a></li><li><a href="/getting-started.html">快速开始</a></li><li><a href="/guide.html">使用指南</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/use-cases.html">使用场景</a></li><li><a href="/links.html">资源入口</a></li><li><a href="/qclaw-vs-openclaw.html">对比 OpenClaw</a></li><li><a href="/common-mistakes.html">避坑指南</a></li><li><a href="/updates.html">更新动态</a></li><li><a href="/about-qclawhub.html">关于本站</a></li><li><a href="/contact.html">联系我们</a></li></ul><div class="eco-links"><a class="eco-link" href="https://duclawhub.com">DuClaw →</a><a class="eco-link" href="https://arkclawhub.com">ArkClaw →</a></div>
+</div>
+<p class="footer-copy">© 2026 QClaw Hub · 民间社区整理，非官方站点 · 最后更新：2026年3月</p>
+<p style="font-size:0.75rem;color:var(--text3);text-align:center;margin-top:0.5rem;">内容基于公开信息与实际使用场景整理，具体能力以产品实际版本为准。</p></div>
+</footer>
+</body>
+</html>

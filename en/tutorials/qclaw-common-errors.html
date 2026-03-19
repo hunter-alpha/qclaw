@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QClaw Common Errors &amp; Fixes: Installation, WeChat, Task Failures | QClaw Hub</title>
+<meta content="Solutions to the most common QClaw problems: antivirus blocks, WeChat binding failures, tasks getting stuck, and the Google search default. Community-tested fixes." name="description"/>
+<meta content="index, follow" name="robots"/>
+<meta content="QClaw Common Errors &amp; Fixes: Installation, WeChat, Task Failures | QClaw Hub" property="og:title"/><meta content="article" property="og:type"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"QClaw installer is blocked by Windows Defender","acceptedAnswer":{"@type":"Answer","text":"Temporarily disable Defender, complete installation, then add QClaw to the exclusions list and re-enable protection. Download only from the official site to avoid real security risks."}},{"@type":"Question","name":"WeChat QR code scan is not working","acceptedAnswer":{"@type":"Answer","text":"Update WeChat to the latest version, switch to WiFi, disable VPN, then restart QClaw and try scanning again."}},{"@type":"Question","name":"QClaw always searches Google — how do I change this?","acceptedAnswer":{"@type":"Answer","text":"This is a known limitation. Specify the search engine in your instruction: tell QClaw to use Baidu specifically. Tencent is working on improving domestic search integration."}}]}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-JHX7JYCPCM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-JHX7JYCPCM");</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>:root{--bg:#050c18;--surface:#0d1f35;--surface2:#112740;--accent:#00d4ff;--accent-dim:rgba(0,212,255,0.12);--accent-glow:rgba(0,212,255,0.3);--text:#e8f4fc;--text2:#7fa8c4;--text3:#3d6880;--border:rgba(0,212,255,0.14);--max:820px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.75;overflow-x:hidden;}
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 100% 60% at 50% 0%,black 30%,transparent 80%);}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;background:rgba(5,12,24,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;}
+.nav-inner{width:100%;max-width:1100px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Space Mono',monospace;font-size:1.05rem;color:var(--accent);text-decoration:none;}.nav-logo span{color:var(--text2);}
+.nav-links{display:flex;gap:1.75rem;list-style:none;}.nav-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;transition:color 0.2s;}.nav-links a:hover{color:var(--accent);}
+.nav-right{display:flex;align-items:center;gap:0.75rem;}
+.nav-btn{font-family:'Space Mono',monospace;font-size:0.73rem;background:var(--accent-dim);color:var(--accent);border:1px solid var(--border);padding:6px 14px;border-radius:20px;text-decoration:none;}
+.lang-switch{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--text3);text-decoration:none;padding:5px 10px;border:1px solid var(--text3);border-radius:20px;transition:all 0.2s;}.lang-switch:hover{color:var(--accent);border-color:var(--accent);}
+.container{max-width:var(--max);margin:0 auto;padding:0 2rem;position:relative;z-index:1;}
+.sec{margin-bottom:2.5rem;}.sec h2{font-size:1.15rem;font-weight:800;margin-bottom:1rem;padding-bottom:0.7rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.75rem;}
+.sec-badge{font-family:'Space Mono',monospace;font-size:0.66rem;color:var(--accent);background:var(--accent-dim);border:1px solid var(--border);padding:3px 10px;border-radius:20px;}
+.verdict{background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:1.5rem 1.75rem;margin-bottom:2.5rem;}
+.verdict h2{font-size:1rem;font-weight:800;color:var(--accent);margin-bottom:0.6rem;font-family:'Space Mono',monospace;}
+.verdict p{color:var(--text2);font-size:0.95rem;line-height:1.85;}.verdict strong{color:var(--text);}
+.prose{color:var(--text2);font-size:0.92rem;line-height:1.9;}.prose p{margin-bottom:0.85rem;}.prose strong{color:var(--text);}.prose a{color:var(--accent);text-decoration:none;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;}
+.card h3{font-size:0.88rem;font-weight:700;margin-bottom:0.35rem;}.card p{font-size:0.81rem;color:var(--text2);line-height:1.65;}.card-icon{font-size:1.4rem;display:block;margin-bottom:0.4rem;}
+.checklist{list-style:none;display:flex;flex-direction:column;gap:0.55rem;margin:1rem 0;}
+.checklist li{display:flex;align-items:flex-start;gap:0.75rem;font-size:0.9rem;color:var(--text2);}
+.checklist li::before{content:'✓';color:var(--accent);font-family:'Space Mono',monospace;font-size:0.76rem;flex-shrink:0;margin-top:0.2rem;}
+.tip{background:var(--accent-dim);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;padding:1rem 1.25rem;margin:1.25rem 0;font-size:0.87rem;color:var(--text2);line-height:1.7;}.tip strong{color:var(--accent);}
+.warn{background:rgba(255,77,109,0.07);border:1px solid rgba(255,77,109,0.2);border-left:3px solid #ff4d6d;border-radius:6px;padding:0.9rem 1.2rem;margin:1.25rem 0;font-size:0.86rem;color:var(--text2);line-height:1.7;}
+.step{display:grid;grid-template-columns:48px 1fr;gap:1.25rem;padding:1.5rem 0;border-bottom:1px solid var(--border);}
+.step:last-child{border-bottom:none;}
+.step-num{width:40px;height:40px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--accent);flex-shrink:0;}
+.step h3{font-size:0.98rem;font-weight:700;margin-bottom:0.4rem;}.step p{font-size:0.88rem;color:var(--text2);line-height:1.8;}
+.related{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem;}
+.rel-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-decoration:none;color:var(--text);transition:all 0.2s;}.rel-card:hover{border-color:var(--accent);}
+.rel-card h3{font-size:0.88rem;font-weight:700;margin-bottom:0.3rem;}.rel-card p{font-size:0.78rem;color:var(--text2);}
+.page-nav{display:flex;justify-content:space-between;padding:2rem 0;border-top:1px solid var(--border);margin-top:2rem;flex-wrap:wrap;gap:1rem;}
+.page-nav a{color:var(--text2);text-decoration:none;font-size:0.87rem;transition:color 0.2s;}.page-nav a:hover{color:var(--accent);}
+footer{border-top:1px solid var(--border);padding:2.5rem 0;position:relative;z-index:1;}
+.footer-inner{max-width:1100px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;}
+.footer-logo{font-family:'Space Mono',monospace;color:var(--accent);font-size:1rem;}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;}.footer-links a{font-size:0.82rem;color:var(--text3);text-decoration:none;}.footer-links a:hover{color:var(--accent);}
+.eco-links{display:flex;gap:0.75rem;}.eco-link{font-size:0.78rem;color:var(--text3);text-decoration:none;padding:4px 10px;border:1px solid var(--text3);border-radius:4px;}.eco-link:hover{color:var(--accent);border-color:var(--accent);}
+@media(max-width:600px){.cards{grid-template-columns:1fr;}.related{grid-template-columns:1fr;}.step{grid-template-columns:1fr;}.nav-links{display:none;}}</style>
+<link href="https://qclawhub.net/en/tutorials/qclaw-common-errors.html" rel="canonical"/><link href="https://qclawhub.net/tutorials/qclaw-common-errors.html" hreflang="zh-CN" rel="alternate"/><link href="https://qclawhub.net/en/tutorials/qclaw-common-errors.html" hreflang="en" rel="alternate"/><link href="https://qclawhub.net/tutorials/qclaw-common-errors.html" hreflang="x-default" rel="alternate"/><link href="/favicon.ico" rel="icon" sizes="32x32" type="image/x-icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" type="image/png"/><link href="/site.webmanifest" rel="manifest"/><meta content="Solutions to the most common QClaw problems: antivirus blocks, WeChat binding failures, tasks getting stuck, and the Google search default. Community-tested fixes." property="og:description"/><meta content="https://qclawhub.net/en/tutorials/qclaw-common-errors.html" property="og:url"/><meta content="https://qclawhub.net/assets/og-cover.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="QClaw Common Errors &amp; Fixes: Installation, WeChat, Task Failures | QClaw Hub" name="twitter:title"/><meta content="Solutions to the most common QClaw problems: antivirus blocks, WeChat binding failures, tasks getting stuck, and the Google search default. Community-tested fixes." name="twitter:description"/><meta content="https://qclawhub.net/assets/og-cover.jpg" name="twitter:image"/></head>
+<body>
+<div class="bg-grid"></div>
+<nav><div class="nav-inner"><a class="nav-logo" href="/en/index.html">QClaw<span>Hub.net</span></a>
+<ul class="nav-links"><li><a href="/en/what-is-qclaw.html">What is</a></li><li><a href="/en/getting-started.html">Quick Start</a></li><li><a href="/en/guide.html">Guide</a></li><li><a href="/en/faq.html">FAQ</a></li><li><a href="/en/use-cases.html">Use Cases</a></li><li><a href="/en/links.html">Resources</a></li></ul>
+<div class="nav-right">
+<a class="nav-btn" href="https://qclaw.qq.com/">Download</a>
+<div id="langMenu-en" style="position:relative;display:inline-block;margin-left:0.5rem;"><button onclick="document.getElementById('langDrop-en').style.display=document.getElementById('langDrop-en').style.display==='block'?'none':'block'" style="font-family:'Space Mono',monospace;font-size:0.73rem;background:var(--accent-dim);color:var(--accent);border:1px solid var(--border);padding:6px 14px;border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:4px;">🌐 EN <span style="font-size:0.6rem;">▾</span></button><div id="langDrop-en" style="display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;min-width:110px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,0.4);"><a href="/tutorials/qclaw-common-errors.html" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--text2);text-decoration:none;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text2)'">🇨🇳 中文</a><a href="#" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--accent);text-decoration:none;background:var(--accent-dim);" onclick="return false;">🇬🇧 English</a></div></div><script>document.addEventListener('click',function(e){var m=document.getElementById('langMenu-en');if(m&&!m.contains(e.target)){var d=document.getElementById('langDrop-en');if(d)d.style.display='none';}});</script>
+</div></div></nav>
+<div class="container">
+<div style="padding:110px 0 40px;">
+<div style="font-size:0.78rem;color:var(--text3);margin-bottom:1rem;">
+<a href="/en/index.html" style="color:var(--text3);text-decoration:none;">Home</a> /
+      <a href="/en/guide.html" style="color:var(--text3);text-decoration:none;">Guides</a> /
+      <span style="color:var(--text2);">QClaw Common Errors &amp; Fixes</span>
+</div>
+<h1 style="font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:900;line-height:1.15;margin-bottom:0.75rem;">QClaw Common Errors &amp; Fixes</h1>
+<p style="color:var(--text2);font-size:1rem;max-width:580px;line-height:1.8;margin-bottom:1.25rem;">The most frequent issues QClaw users run into — and how to solve them. Compiled from community reports by the QClaw Tieba moderator.</p>
+<div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+<span style="font-family:Space Mono,monospace;font-size:0.68rem;padding:3px 12px;border-radius:20px;background:var(--accent-dim);color:var(--accent);border:1px solid var(--border);">QClaw Guide</span>
+<span style="font-family:Space Mono,monospace;font-size:0.68rem;padding:3px 12px;border-radius:20px;background:var(--surface);color:var(--text3);border:1px solid var(--border);">Updated March 2026</span>
+</div>
+</div>
+<div style="padding-bottom:80px;">
+<div class="sec">
+<h2><span class="sec-badge">Installation</span></h2>
+<div class="prose">
+<p><strong>Installer blocked by Windows Defender or antivirus</strong><br/>QClaw is new software with limited trust history — security software often flags it incorrectly. Temporarily disable your antivirus, complete the install, add QClaw to the exclusions list, then re-enable protection. Only download from <strong>claw.guanjia.qq.com</strong> to avoid actual security risks.</p>
+<p style="margin-top:1.25rem;"><strong>Mac shows "cannot be opened — unidentified developer"</strong><br/>Go to System Settings → Privacy &amp; Security. Find the message about QClaw being blocked and click "Allow Anyway". Standard macOS behaviour for apps outside the App Store.</p>
+<p style="margin-top:1.25rem;"><strong>I don't have an invite code</strong><br/>QClaw is in invite-only beta. Apply at the official site, or follow the QClaw Tieba and Weibo super-topic for updates on open access periods.</p>
+</div>
+</div>
+<div class="sec">
+<h2><span class="sec-badge">WeChat integration</span></h2>
+<div class="prose">
+<p><strong>QR code scan does nothing / keeps spinning</strong><br/>Most common causes: outdated WeChat (update to latest), unstable network (switch to WiFi, disable VPN), or a stuck QClaw session (restart QClaw and try again).</p>
+<p style="margin-top:1rem;"><strong>Binding succeeded but no messages appear in WeChat</strong><br/>QClaw connects through the Tencent PC Manager service channel — check whether WeChat's service messages are collapsed or filtered. Look for a "PC Manager" entry in your WeChat service notifications.</p>
+<p style="margin-top:1rem;"><strong>WeChat connection drops after working for a while</strong><br/>Check that QClaw is still running in the background (system tray on Windows, Dock on Mac). Closing the window does not quit the app — but quitting it does disconnect WeChat. Reopen QClaw; the connection usually restores automatically.</p>
+</div>
+</div>
+<div class="sec">
+<h2><span class="sec-badge">Tasks and usage</span></h2>
+<div class="prose">
+<p><strong>QClaw defaults to Google search and it doesn't work</strong><br/>Known issue. QClaw's foundation is the original OpenClaw framework, which was built for international environments. For now, explicitly specify the engine in your instruction: "Search Baidu for…". Tencent is actively improving domestic integration in each update.</p>
+<p style="margin-top:1rem;"><strong>Task gets stuck and nothing happens</strong><br/>Usually caused by: a request that needs access to a blocked resource, instructions that are too vague, or a Skill error. Try breaking the task into smaller steps, or be more specific — include file paths, target formats, and expected outputs.</p>
+<p style="margin-top:1rem;"><strong>Someone said QClaw can send WeChat red packets automatically</strong><br/>This is false. A Tencent employee officially clarified this claim. PC WeChat does not support sending red packets at all — QClaw has no way to work around a feature that does not exist in the app.</p></div>
+</div>
+</div>
+<div class="related">
+<a class="rel-card" href="/en/tutorials/qclaw-wechat-setup.html"><h3>WeChat Setup</h3><p>Complete installation and binding walkthrough</p></a>
+<a class="rel-card" href="/en/faq.html"><h3>FAQ</h3><p>More common questions answered</p></a>
+</div>
+<div class="page-nav"><a href="/en/tutorials/qclaw-skills-guide.html">← Skills Guide</a><a href="/en/faq.html">FAQ →</a></div>
+</div>
+<footer>
+<div class="container"><div class="footer-inner"><div class="footer-logo">QClawHub.net</div>
+<div class="footer-links"><a href="/en/index.html">Home</a><a href="/en/what-is-qclaw.html">What is</a><a href="/en/getting-started.html">Quick Start</a><a href="/en/guide.html">Guide</a><a href="/en/faq.html">FAQ</a><a href="/en/use-cases.html">Use Cases</a><a href="/en/links.html">Resources</a><a href="/en/qclaw-vs-openclaw.html">Compare OpenClaw</a><a href="/en/common-mistakes.html">Common Mistakes</a><a href="/en/updates.html">Updates</a><a href="/en/about-qclawhub.html">About</a><a href="/en/contact.html">Contact</a></div><div class="eco-links"><a class="eco-link" href="https://duclawhub.com/en/index.html">DuClaw →</a><a class="eco-link" href="https://arkclawhub.com/en/index.html">ArkClaw →</a></div></div><p class="footer-copy">© 2026 QClaw Hub · Community-curated resource, not an official site · Last updated March 2026</p><p style="font-size:0.75rem;color:var(--text3);text-align:center;margin-top:0.5rem;">Content is based on public information and practical usage scenarios. Product capabilities may change by version.</p></div>
+</footer>
+</body></html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QClaw 更新动态 · 版本变化追踪 | QClaw Hub</title>
+<meta content="QClaw最新版本更新记录，功能变化、Bug修复、新Skill上线，由帖吧吧主持续追踪整理，第一时间同步。" name="description"/>
+<meta content="QClaw更新,QClaw版本,QClaw新功能,QClaw更新日志,QClaw最新版" name="keywords"/>
+<meta content="index, follow" name="robots"/>
+<meta content="QClaw 更新动态 · 版本变化追踪 | QClaw Hub" property="og:title"/><meta content="article" property="og:type"/>
+<meta content="https://qclawhub.net/updates.html" property="og:url"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"QClaw 更新动态","url":"https://qclawhub.net/updates.html"}</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg: #050c18; --bg2: #071221; --surface: #0d1f35; --surface2: #112740;
+      --accent: #00d4ff; --accent-dim: rgba(0,212,255,0.12); --accent-glow: rgba(0,212,255,0.3);
+      --text: #e8f4fc; --text2: #7fa8c4; --text3: #3d6880;
+      --border: rgba(0,212,255,0.14); --green: #00e676; --red: #ff4d6d;
+      --max: 860px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Noto Sans SC', sans-serif; line-height: 1.7; overflow-x: hidden; }
+    .bg-grid { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 100% 60% at 50% 0%, black 30%, transparent 80%);
+    }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px;
+      background: rgba(5,12,24,0.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-inner { width: 100%; max-width: 1100px; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Space Mono', monospace; font-size: 1.05rem; color: var(--accent); text-decoration: none; }
+    .nav-logo span { color: var(--text2); }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+    .nav-links a { color: var(--text2); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-btn { font-family: 'Space Mono', monospace; font-size: 0.73rem; background: var(--accent-dim); color: var(--accent); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; text-decoration: none; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+    .page-header { padding: 120px 0 56px; text-align: center; }
+    .page-label { font-family: 'Space Mono', monospace; font-size: 0.68rem; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1rem; display: block; }
+    .page-header h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 900; line-height: 1.15; margin-bottom: 1rem; }
+    .page-header p { color: var(--text2); font-size: 1.05rem; max-width: 560px; margin: 0 auto; line-height: 1.8; }
+    .content { padding-bottom: 80px; }
+    .sec { margin-bottom: 2.75rem; }
+    .sec h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.9rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.75rem; }
+    .sec-num { font-family: 'Space Mono', monospace; font-size: 0.68rem; color: var(--accent); background: var(--accent-dim); border: 1px solid var(--border); padding: 3px 10px; border-radius: 20px; }
+    .prose { color: var(--text2); font-size: 0.93rem; line-height: 1.9; }
+    .prose p { margin-bottom: 0.9rem; }
+    .prose strong { color: var(--text); }
+    .prose a { color: var(--accent); text-decoration: none; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.25rem 0; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; }
+    .card h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .card p { font-size: 0.82rem; color: var(--text2); line-height: 1.65; }
+    .card-icon { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin: 1rem 0; }
+    .checklist li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.9rem; color: var(--text2); }
+    .checklist li::before { content: '✓'; color: var(--accent); font-family: 'Space Mono', monospace; font-size: 0.78rem; flex-shrink: 0; margin-top: 0.18rem; }
+    .tip { background: var(--accent-dim); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; font-size: 0.88rem; color: var(--text2); line-height: 1.7; }
+    .tip strong { color: var(--accent); }
+    .warn { background: rgba(255,77,109,0.08); border: 1px solid rgba(255,77,109,0.2); border-left: 3px solid var(--red); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; font-size: 0.88rem; color: var(--text2); line-height: 1.7; }
+    .warn strong { color: var(--red); }
+    .page-nav { display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; border-top: 1px solid var(--border); margin-top: 2rem; flex-wrap: wrap; gap: 1rem; }
+    .page-nav a { color: var(--text2); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .page-nav a:hover { color: var(--accent); }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent); color: #000; padding: 12px 24px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: all 0.2s; box-shadow: 0 0 20px var(--accent-glow); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 36px var(--accent-glow); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; color: var(--text); padding: 12px 24px; border-radius: 6px; font-weight: 500; font-size: 0.9rem; text-decoration: none; border: 1px solid var(--border); transition: all 0.2s; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    footer { border-top: 1px solid var(--border); padding: 2.5rem 0; position: relative; z-index: 1; }
+    
+    
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.82rem; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    
+    
+    
+    @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  
+    footer { border-top: 1px solid var(--border); padding: 3rem 0 2rem; position: relative; z-index: 1; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .footer-logo { font-family: 'Space Mono', monospace; color: var(--accent); font-size: 1rem; }
+    .footer-nav { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-nav a { font-size: 0.83rem; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--accent); }
+    .eco-links { display: flex; gap: 0.75rem; }
+    .eco-link { font-size: 0.78rem; color: var(--text3); text-decoration: none; padding: 4px 12px; border: 1px solid var(--text3); border-radius: 4px; transition: all 0.2s; }
+    .eco-link:hover { color: var(--accent); border-color: var(--accent); }
+    .footer-copy { font-size: 0.78rem; color: var(--text3); text-align: center; }
+
+  </style>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-JHX7JYCPCM"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JHX7JYCPCM');
+  </script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"首页","item":"https://qclawhub.net/"},
+      {"@type":"ListItem","position":2,"name":"更新动态","item":"https://qclawhub.net/updates.html"}
+    ]
+  }
+  </script>
+<link href="https://qclawhub.net/updates.html" rel="canonical"/><link href="https://qclawhub.net/updates.html" hreflang="zh-CN" rel="alternate"/><link href="https://qclawhub.net/en/updates.html" hreflang="en" rel="alternate"/><link href="https://qclawhub.net/updates.html" hreflang="x-default" rel="alternate"/><link href="/favicon.ico" rel="icon" sizes="32x32" type="image/x-icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" type="image/png"/><link href="/site.webmanifest" rel="manifest"/><meta content="QClaw最新版本更新记录，功能变化、Bug修复、新Skill上线，由帖吧吧主持续追踪整理，第一时间同步。" property="og:description"/><meta content="https://qclawhub.net/assets/og-cover.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="QClaw 更新动态 · 版本变化追踪 | QClaw Hub" name="twitter:title"/><meta content="QClaw最新版本更新记录，功能变化、Bug修复、新Skill上线，由帖吧吧主持续追踪整理，第一时间同步。" name="twitter:description"/><meta content="https://qclawhub.net/assets/og-cover.jpg" name="twitter:image"/></head>
+<body>
+<div class="bg-grid"></div>
+<nav>
+<div class="nav-inner">
+<a class="nav-logo" href="/">QClaw<span>Hub.net</span></a>
+<ul class="nav-links"><li><a href="/what-is-qclaw.html">是什么</a></li><li><a href="/getting-started.html">快速开始</a></li><li><a href="/guide.html">指南</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/use-cases.html">场景</a></li><li><a href="/links.html">资源</a></li></ul>
+<a class="nav-btn" href="https://qclaw.qq.com/">立即下载</a>
+<div id="langMenu-q" style="position:relative;display:inline-block;margin-left:0.5rem;"><button onclick="document.getElementById('langDrop-q').style.display=document.getElementById('langDrop-q').style.display==='block'?'none':'block'" style="font-family:'Space Mono',monospace;font-size:0.73rem;background:var(--accent-dim);color:var(--accent);border:1px solid var(--border);padding:6px 14px;border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:4px;">🌐 中文 <span style="font-size:0.6rem;">▾</span></button><div id="langDrop-q" style="display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;min-width:110px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,0.4);"><a href="/" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--accent);text-decoration:none;background:var(--accent-dim);">🇨🇳 中文</a><a href="/en/updates.html" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--text2);text-decoration:none;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text2)'">🇬🇧 English</a></div></div><script>document.addEventListener('click',function(e){var m=document.getElementById('langMenu-q');if(m&&!m.contains(e.target)){var d=document.getElementById('langDrop-q');if(d)d.style.display='none';}});</script>
+</div>
+</nav>
+<div class="container">
+<div class="page-header">
+<span class="page-label">// 更新动态</span>
+<h1>QClaw 版本更新追踪</h1>
+<p>每次版本更新的变化记录，由帖吧吧主持续整理。关注微博超话获取第一手消息。</p>
+</div>
+<div class="content">
+<div class="tip"><strong>实时动态：</strong>关注 <a href="https://weibo.com/p/100808f456a254b68efd633edb8742e930faa0/super_index">QClaw 微博超话</a> 获取最新更新第一手消息，本页为整理汇总版。</div>
+<div class="sec">
+<h2><span class="sec-num">近期</span> 最新动态</h2>
+<div class="prose">
+<p><strong>QClaw 内测持续进行中</strong>（2025年）<br/>QClaw 目前处于邀请制内测阶段，腾讯电脑管家团队持续迭代。内测资格可前往 <a href="https://qclaw.qq.com/">官网申请</a>，或通过帖吧和超话社区获取邀请码。</p>
+<p><strong>主要功能方向</strong><br/>根据社区反馈，近期版本主要在以下方向持续优化：微信接入稳定性、本地模型响应速度、Skill 市场扩充、中文指令理解准确率。</p>
+<div class="cards">
+<div class="card"><span class="card-icon">✅</span><h3>已确认功能</h3><p>微信/QQ接入 · 本地文件操控 · Skill 市场 · 持续记忆 · Windows &amp; Mac 双端支持</p></div>
+<div class="card"><span class="card-icon">🔄</span><h3>持续迭代中</h3><p>响应速度优化 · 更多 Skill 上线 · 稳定性改善 · 更多接入方式</p></div>
+</div>
+</div>
+</div>
+<div class="sec">
+<h2><span class="sec-num">如何</span> 及时获取更新</h2>
+<div class="prose">
+<ul class="checklist">
+<li>关注 <a href="https://weibo.com/p/100808f456a254b68efd633edb8742e930faa0/super_index">QClaw 微博超话</a>，版本更新第一时间发布</li>
+<li>在 <a href="https://tieba.baidu.com/f?kw=qclaw">QClaw 帖吧</a> 关注置顶帖，重大更新都会发公告</li>
+<li>打开 QClaw 客户端，有更新会自动提示，建议开启自动更新</li>
+<li>收藏本页，我们会定期更新整理最新变化</li>
+</ul>
+</div>
+</div>
+<div class="sec">
+<h2><span class="sec-num">关注</span> 龙虾生态其他动态</h2>
+<div class="prose">
+<p>除了 QClaw，整个龙虾（Claw）生态都在快速发展。DuClaw（百度）和 ArkClaw（字节）也在同步迭代，三个平台的动态会互相影响。</p>
+<div class="cards">
+<div class="card"><h3>📱 DuClaw 动态</h3><p>百度手机端，红手指Operator持续升级。<a href="https://duclawhub.com" style="color:var(--accent)">duclawhub.com</a></p></div>
+<div class="card"><h3>☁️ ArkClaw 动态</h3><p>字节云端，多设备同步功能持续扩展。<a href="https://arkclawhub.com" style="color:var(--accent)">arkclawhub.com</a></p></div>
+</div>
+</div>
+</div>
+<div class="page-nav">
+<a href="/about-qclawhub.html">← 关于本站</a>
+<a href="/contact.html">联系我们 →</a>
+</div>
+</div>
+</div>
+<footer>
+<div class="container">
+<div class="footer-inner">
+<div class="footer-logo">QClawHub.net</div>
+<ul class="footer-nav"><li><a href="/">首页</a></li><li><a href="/what-is-qclaw.html">是什么</a></li><li><a href="/getting-started.html">快速开始</a></li><li><a href="/guide.html">使用指南</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/use-cases.html">使用场景</a></li><li><a href="/links.html">资源入口</a></li><li><a href="/qclaw-vs-openclaw.html">对比 OpenClaw</a></li><li><a href="/common-mistakes.html">避坑指南</a></li><li><a href="/updates.html">更新动态</a></li><li><a href="/about-qclawhub.html">关于本站</a></li><li><a href="/contact.html">联系我们</a></li></ul><div class="eco-links"><a class="eco-link" href="https://duclawhub.com">DuClaw →</a><a class="eco-link" href="https://arkclawhub.com">ArkClaw →</a></div>
+</div>
+<p class="footer-copy">© 2026 QClaw Hub · 民间社区整理，非官方站点 · 最后更新：2026年3月</p>
+<p style="font-size:0.75rem;color:var(--text3);text-align:center;margin-top:0.5rem;">内容基于公开信息与实际使用场景整理，具体能力以产品实际版本为准。</p></div>
+</footer>
+</body></html>

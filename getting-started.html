@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QClaw 5分钟快速开始 · 下载安装到第一条指令 | QClaw Hub</title>
+<meta content="QClaw 最快上手路径：下载安装、扫码绑定微信、发出第一条指令，全程5分钟。专为零基础新手设计，每步都有说明。" name="description"/>
+<meta content="QClaw快速开始,QClaw新手,QClaw怎么用,QClaw安装教程,QClaw入门,龙虾AI上手" name="keywords"/>
+<meta content="index, follow" name="robots"/>
+<meta content="QClaw 5分钟快速开始 · 下载安装到第一条指令 | QClaw Hub" property="og:title"/><meta content="article" property="og:type"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root { --bg:#050c18;--bg2:#071221;--surface:#0d1f35;--surface2:#112740;--accent:#00d4ff;--accent-dim:rgba(0,212,255,0.12);--accent-glow:rgba(0,212,255,0.3);--text:#e8f4fc;--text2:#7fa8c4;--text3:#3d6880;--border:rgba(0,212,255,0.14);--green:#00e676;--red:#ff4d6d;--max:860px; }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC',sans-serif;line-height:1.7;overflow-x:hidden;}
+    .bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 100% 60% at 50% 0%,black 30%,transparent 80%);}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;background:rgba(5,12,24,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;}
+    .nav-inner{width:100%;max-width:1100px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-family:'Space Mono',monospace;font-size:1.05rem;color:var(--accent);text-decoration:none;}.nav-logo span{color:var(--text2);}
+    .nav-links{display:flex;gap:1.75rem;list-style:none;}.nav-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;transition:color 0.2s;}.nav-links a:hover,.nav-links a.active{color:var(--accent);}
+    .nav-btn{font-family:'Space Mono',monospace;font-size:0.73rem;background:var(--accent-dim);color:var(--accent);border:1px solid var(--border);padding:6px 14px;border-radius:20px;text-decoration:none;}
+    .container{max-width:var(--max);margin:0 auto;padding:0 2rem;position:relative;z-index:1;}
+    .page-header{padding:120px 0 56px;text-align:center;}
+    .page-label{font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--accent);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:1rem;display:block;}
+    .page-header h1{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;line-height:1.15;margin-bottom:1rem;}
+    .page-header p{color:var(--text2);font-size:1.05rem;max-width:560px;margin:0 auto;line-height:1.8;}
+    .content{padding-bottom:80px;}
+    /* Big steps */
+    .big-steps{display:flex;flex-direction:column;gap:0;}
+    .big-step{display:grid;grid-template-columns:80px 1fr;gap:1.5rem;padding:2rem 0;border-bottom:1px solid var(--border);}
+    .big-step:last-child{border-bottom:none;}
+    .step-circle{width:64px;height:64px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+    .step-content h2{font-size:1.15rem;font-weight:800;margin-bottom:0.6rem;}
+    .step-content .prose{color:var(--text2);font-size:0.92rem;line-height:1.85;}
+    .step-content .prose p{margin-bottom:0.7rem;}
+    .step-content .prose strong{color:var(--text);}
+    .dl-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin:1rem 0;}
+    .dl-btn{display:flex;flex-direction:column;align-items:center;gap:0.3rem;padding:0.875rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text);transition:all 0.2s;font-size:0.83rem;text-align:center;}
+    .dl-btn:hover{border-color:var(--accent);}
+    .dl-btn span{font-size:1.4rem;}
+    .dl-btn small{font-size:0.7rem;color:var(--text3);}
+    .checklist{list-style:none;display:flex;flex-direction:column;gap:0.55rem;margin:0.75rem 0;}
+    .checklist li{display:flex;align-items:flex-start;gap:0.75rem;font-size:0.9rem;color:var(--text2);}
+    .checklist li::before{content:'✓';color:var(--accent);font-family:'Space Mono',monospace;font-size:0.78rem;flex-shrink:0;margin-top:0.18rem;}
+    .tip{background:var(--accent-dim);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;padding:1rem 1.25rem;margin:1.25rem 0;font-size:0.88rem;color:var(--text2);line-height:1.7;}
+    .tip strong{color:var(--accent);}
+    .cmd{font-family:'Space Mono',monospace;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:0.75rem 1rem;margin:0.75rem 0;font-size:0.85rem;color:var(--accent);display:block;}
+    .page-nav{display:flex;justify-content:space-between;align-items:center;padding:2rem 0;border-top:1px solid var(--border);margin-top:2rem;flex-wrap:wrap;gap:1rem;}
+    .page-nav a{color:var(--text2);text-decoration:none;font-size:0.88rem;transition:color 0.2s;}
+    .page-nav a:hover{color:var(--accent);}
+    footer{border-top:1px solid var(--border);padding:2.5rem 0;position:relative;z-index:1;}
+    
+    
+    .footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;}
+    .footer-links a{font-size:0.82rem;color:var(--text3);text-decoration:none;transition:color 0.2s;}
+    .footer-links a:hover{color:var(--accent);}
+    
+    
+    
+    @media(max-width:600px){.big-step{grid-template-columns:1fr;}.step-circle{margin:0 auto;}.dl-row{grid-template-columns:1fr 1fr;}.nav-links{display:none;}}
+  
+    footer { border-top: 1px solid var(--border); padding: 3rem 0 2rem; position: relative; z-index: 1; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .footer-logo { font-family: 'Space Mono', monospace; color: var(--accent); font-size: 1rem; }
+    .footer-nav { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-nav a { font-size: 0.83rem; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--accent); }
+    .eco-links { display: flex; gap: 0.75rem; }
+    .eco-link { font-size: 0.78rem; color: var(--text3); text-decoration: none; padding: 4px 12px; border: 1px solid var(--text3); border-radius: 4px; transition: all 0.2s; }
+    .eco-link:hover { color: var(--accent); border-color: var(--accent); }
+    .footer-copy { font-size: 0.78rem; color: var(--text3); text-align: center; }
+
+  </style>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-JHX7JYCPCM"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JHX7JYCPCM');
+  </script>
+<link href="https://qclawhub.net/getting-started.html" rel="canonical"/><link href="https://qclawhub.net/getting-started.html" hreflang="zh-CN" rel="alternate"/><link href="https://qclawhub.net/en/getting-started.html" hreflang="en" rel="alternate"/><link href="https://qclawhub.net/getting-started.html" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"QClaw Hub","url":"https://qclawhub.net","logo":"https://qclawhub.net/assets/logo.png"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"QClaw Hub","url":"https://qclawhub.net","inLanguage":"zh-CN"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://qclawhub.net/"},{"@type":"ListItem","position":2,"name":"快速开始","item":"https://qclawhub.net/getting-started.html"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"QClaw 快速开始","description":"快速完成QClaw上手流程","step":[{"@type":"HowToStep","position":1,"name":"下载安装包","text":"根据电脑类型选择Windows或Mac安装包并安装"},{"@type":"HowToStep","position":2,"name":"完成初始化","text":"首次打开后按引导完成初始化"},{"@type":"HowToStep","position":3,"name":"扫码绑定微信","text":"在设置中完成微信接入"},{"@type":"HowToStep","position":4,"name":"发出第一条指令","text":"发送测试指令确认正常响应"}]}</script><link href="/favicon.ico" rel="icon" sizes="32x32" type="image/x-icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" type="image/png"/><link href="/site.webmanifest" rel="manifest"/><meta content="QClaw 最快上手路径：下载安装、扫码绑定微信、发出第一条指令，全程5分钟。专为零基础新手设计，每步都有说明。" property="og:description"/><meta content="https://qclawhub.net/getting-started.html" property="og:url"/><meta content="https://qclawhub.net/assets/og-cover.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="QClaw 5分钟快速开始 · 下载安装到第一条指令 | QClaw Hub" name="twitter:title"/><meta content="QClaw 最快上手路径：下载安装、扫码绑定微信、发出第一条指令，全程5分钟。专为零基础新手设计，每步都有说明。" name="twitter:description"/><meta content="https://qclawhub.net/assets/og-cover.jpg" name="twitter:image"/></head>
+<body>
+<div class="bg-grid"></div>
+<nav>
+<div class="nav-inner">
+<a class="nav-logo" href="/">QClaw<span>Hub.net</span></a>
+<ul class="nav-links"><li><a href="/what-is-qclaw.html">是什么</a></li><li><a href="/getting-started.html">快速开始</a></li><li><a href="/guide.html">指南</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/use-cases.html">场景</a></li><li><a href="/links.html">资源</a></li></ul>
+<a class="nav-btn" href="https://qclaw.qq.com/">立即下载</a>
+<div id="langMenu-q" style="position:relative;display:inline-block;margin-left:0.5rem;"><button onclick="document.getElementById('langDrop-q').style.display=document.getElementById('langDrop-q').style.display==='block'?'none':'block'" style="font-family:'Space Mono',monospace;font-size:0.73rem;background:var(--accent-dim);color:var(--accent);border:1px solid var(--border);padding:6px 14px;border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:4px;">🌐 中文 <span style="font-size:0.6rem;">▾</span></button><div id="langDrop-q" style="display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;min-width:110px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,0.4);"><a href="/" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--accent);text-decoration:none;background:var(--accent-dim);">🇨🇳 中文</a><a href="/en/getting-started.html" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--text2);text-decoration:none;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text2)'">🇬🇧 English</a></div></div><script>document.addEventListener('click',function(e){var m=document.getElementById('langMenu-q');if(m&&!m.contains(e.target)){var d=document.getElementById('langDrop-q');if(d)d.style.display='none';}});</script>
+</div>
+</nav>
+<div class="container">
+<div class="page-header">
+<span class="page-label">// 快速开始</span>
+<h1>5分钟，从零到第一条指令</h1>
+<p>最快上手路径。下载 → 安装 → 绑定微信 → 发出第一条指令。没有废话，直接走通。</p>
+</div>
+<div class="content">
+<div class="big-steps">
+<div class="big-step">
+<div class="step-circle">📥</div>
+<div class="step-content">
+<h2>第一步：下载安装包</h2>
+<div class="prose">
+<p>根据你的电脑选择对应版本下载，双击安装包完成安装，全程无需命令行。</p>
+<div class="dl-row">
+<a class="dl-btn" href="https://cdn.m.qq.com/qclaw/win/5001/QClaw-Setup-latest.exe"><span>🪟</span>Windows<small>安装包 .exe</small></a>
+<a class="dl-btn" href="https://cdn.m.qq.com/qclaw/arm/5001/QClaw-latest-arm64.dmg"><span>🍎</span>Mac Apple<small>M1/M2/M3</small></a>
+<a class="dl-btn" href="https://cdn.m.qq.com/qclaw/intel/5001/QClaw-latest-x64.dmg"><span>🍎</span>Mac Intel<small>老款 Mac</small></a>
+</div>
+<div class="tip"><strong>不确定 Mac 是哪种芯片？</strong>点左上角苹果图标 → 关于本机，处理器那里写"Apple M"开头就选 Apple 芯片版，写"Intel"就选 Intel 版。</div>
+</div>
+</div>
+</div>
+<div class="big-step">
+<div class="step-circle">⚙️</div>
+<div class="step-content">
+<h2>第二步：安装并初始化</h2>
+<div class="prose">
+<ul class="checklist">
+<li>双击安装包，按提示完成安装（Mac 用户如遇"无法打开"，去系统设置→安全性→允许）</li>
+<li>首次打开 QClaw，按引导选择语言（中文）和本地存储路径</li>
+<li>选择 AI 模型：可以使用内置国产模型，也可以后续切换</li>
+<li>初始化完成，主界面出现即安装成功</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="big-step">
+<div class="step-circle">📱</div>
+<div class="step-content">
+<h2>第三步：绑定微信</h2>
+<div class="prose">
+<p>这是 QClaw 最核心的步骤，绑定后你可以随时随地通过微信发指令。</p>
+<ul class="checklist">
+<li>在 QClaw 主界面点 设置 → 微信接入</li>
+<li>用手机微信扫描二维码</li>
+<li>扫码成功后微信会收到一条确认消息，点确认完成绑定</li>
+<li>绑定状态显示"已连接"即成功</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="big-step">
+<div class="step-circle">🚀</div>
+<div class="step-content">
+<h2>第四步：发出第一条指令</h2>
+<div class="prose">
+<p>现在在微信里给 QClaw 发这几条测试指令，验证是否正常工作：</p>
+<span class="cmd">帮我查一下今天北京的天气</span>
+<span class="cmd">帮我在桌面新建一个叫"测试"的文件夹</span>
+<span class="cmd">告诉我你能帮我做什么</span>
+<div class="tip"><strong>如果没有响应：</strong>检查 QClaw 是否在运行、微信绑定状态是否显示"已连接"，或去 <a href="/faq.html">FAQ 页面</a> 看常见问题。</div>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top:2.5rem; padding:2rem; background:var(--surface); border:1px solid var(--border); border-radius:12px; text-align:center;">
+<div style="font-size:2rem; margin-bottom:0.75rem;">🎉</div>
+<h2 style="font-size:1.1rem; margin-bottom:0.5rem;">走通了？恭喜，你现在正式开始养虾。</h2>
+<p style="color:var(--text2); font-size:0.88rem; margin-bottom:1.5rem;">接下来可以去看完整使用指南，或者直接去社区看其他用户的玩法。</p>
+<div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+<a href="/guide.html" style="display:inline-flex;align-items:center;gap:0.5rem;background:var(--accent);color:#000;padding:11px 22px;border-radius:6px;font-weight:700;font-size:0.88rem;text-decoration:none;box-shadow:0 0 20px var(--accent-glow);">完整使用指南 →</a>
+<a href="/use-cases.html" style="display:inline-flex;align-items:center;gap:0.5rem;background:transparent;color:var(--text);padding:11px 22px;border-radius:6px;font-weight:500;font-size:0.88rem;text-decoration:none;border:1px solid var(--border);">查看使用场景</a>
+</div>
+</div>
+<div class="page-nav">
+<a href="/what-is-qclaw.html">← QClaw 是什么</a>
+<a href="/guide.html">完整使用指南 →</a>
+</div>
+</div>
+</div>
+<footer>
+<div class="container">
+<div class="footer-inner">
+<div class="footer-logo">QClawHub.net</div>
+<ul class="footer-nav"><li><a href="/">首页</a></li><li><a href="/what-is-qclaw.html">是什么</a></li><li><a href="/getting-started.html">快速开始</a></li><li><a href="/guide.html">使用指南</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/use-cases.html">使用场景</a></li><li><a href="/links.html">资源入口</a></li><li><a href="/qclaw-vs-openclaw.html">对比 OpenClaw</a></li><li><a href="/common-mistakes.html">避坑指南</a></li><li><a href="/updates.html">更新动态</a></li><li><a href="/about-qclawhub.html">关于本站</a></li><li><a href="/contact.html">联系我们</a></li></ul><div class="eco-links"><a class="eco-link" href="https://duclawhub.com">DuClaw →</a><a class="eco-link" href="https://arkclawhub.com">ArkClaw →</a></div>
+</div>
+<p class="footer-copy">© 2026 QClaw Hub · 民间社区整理，非官方站点 · 最后更新：2026年3月</p>
+<p style="font-size:0.75rem;color:var(--text3);text-align:center;margin-top:0.5rem;">内容基于公开信息与实际使用场景整理，具体能力以产品实际版本为准。</p></div>
+</footer>
+</body></html>

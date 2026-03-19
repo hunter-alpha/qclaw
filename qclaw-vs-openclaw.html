@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QClaw vs OpenClaw：两者有什么区别？该选哪个？ | QClaw Hub</title>
+<meta content="QClaw是腾讯封装的一键安装版，OpenClaw是需要命令行的开源原版。本文从安装难度、微信接入、Skill安全、适用人群4个维度详细对比，帮你判断该选哪个。" name="description"/>
+<meta content="QClaw vs OpenClaw,QClaw和OpenClaw区别,QClaw还是OpenClaw,OpenClaw和QClaw哪个好,龙虾AI怎么选版本" name="keywords"/>
+<meta content="index, follow" name="robots"/>
+<meta content="QClaw vs OpenClaw：两者有什么区别？该选哪个？ | QClaw Hub" property="og:title"/><meta content="article" property="og:type"/><meta content="https://qclawhub.net/qclaw-vs-openclaw.html" property="og:url"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"QClaw vs OpenClaw：两者有什么区别？","description":"QClaw和OpenClaw详细对比，帮你判断该选哪个版本","url":"https://qclawhub.net/qclaw-vs-openclaw.html","publisher":{"@type":"Organization","name":"QClaw Hub","url":"https://qclawhub.net"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://qclawhub.net/"},{"@type":"ListItem","position":2,"name":"QClaw vs OpenClaw","item":"https://qclawhub.net/qclaw-vs-openclaw.html"}]}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-JHX7JYCPCM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-JHX7JYCPCM");</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg:#050c18;--bg2:#071221;--surface:#0d1f35;--surface2:#112740;
+      --accent:#00d4ff;--accent-dim:rgba(0,212,255,0.12);--accent-glow:rgba(0,212,255,0.3);
+      --text:#e8f4fc;--text2:#7fa8c4;--text3:#3d6880;
+      --border:rgba(0,212,255,0.14);--green:#00e676;--red:#ff4d6d;--max:900px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC',sans-serif;line-height:1.75;overflow-x:hidden;}
+    .bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 100% 60% at 50% 0%,black 30%,transparent 80%);}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;background:rgba(5,12,24,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;}
+    .nav-inner{width:100%;max-width:1100px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-family:'Space Mono',monospace;font-size:1.05rem;color:var(--accent);text-decoration:none;}.nav-logo span{color:var(--text2);}
+    .nav-links{display:flex;gap:1.75rem;list-style:none;}.nav-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;transition:color 0.2s;}.nav-links a:hover{color:var(--accent);}
+    .nav-btn{font-family:'Space Mono',monospace;font-size:0.73rem;background:var(--accent-dim);color:var(--accent);border:1px solid var(--border);padding:6px 14px;border-radius:20px;text-decoration:none;}
+    .container{max-width:var(--max);margin:0 auto;padding:0 2rem;position:relative;z-index:1;}
+    .page-header{padding:120px 0 56px;text-align:center;}
+    .page-label{font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--accent);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:1rem;display:block;}
+    .page-header h1{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;line-height:1.15;margin-bottom:1rem;}
+    .page-header p{color:var(--text2);font-size:1.05rem;max-width:600px;margin:0 auto;line-height:1.8;}
+    .content{padding-bottom:80px;}
+    /* Verdict box */
+    .verdict{background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:1.75rem 2rem;margin-bottom:3rem;}
+    .verdict h2{font-size:1.1rem;font-weight:800;color:var(--accent);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.6rem;}
+    .verdict p{color:var(--text2);font-size:0.93rem;line-height:1.85;}
+    .verdict strong{color:var(--text);}
+    /* Sections */
+    .sec{margin-bottom:2.75rem;}
+    .sec h2{font-size:1.2rem;font-weight:800;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.75rem;}
+    .sec-badge{font-family:'Space Mono',monospace;font-size:0.66rem;color:var(--accent);background:var(--accent-dim);border:1px solid var(--border);padding:3px 10px;border-radius:20px;}
+    .prose{color:var(--text2);font-size:0.93rem;line-height:1.9;}
+    .prose p{margin-bottom:0.9rem;}.prose strong{color:var(--text);}.prose a{color:var(--accent);text-decoration:none;}
+    /* Compare table */
+    .cmp-table{width:100%;border-collapse:collapse;font-size:0.88rem;margin:1.5rem 0;}
+    .cmp-table th{text-align:left;padding:11px 16px;font-weight:600;border-bottom:2px solid var(--border);}
+    .cmp-table th:first-child{color:var(--text3);}
+    .cmp-table th.col-a{color:var(--text2);}
+    .cmp-table th.col-b{color:var(--accent);}
+    .cmp-table td{padding:11px 16px;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--text2);vertical-align:top;}
+    .cmp-table tr:last-child td{border-bottom:none;}
+    .cmp-table td:first-child{color:var(--text3);font-size:0.82rem;white-space:nowrap;}
+    .cmp-table td.col-b{color:var(--text);}
+    .tag-y{display:inline-block;background:rgba(0,230,118,0.1);color:var(--green);padding:2px 9px;border-radius:4px;font-size:0.78rem;}
+    .tag-n{display:inline-block;background:rgba(255,77,109,0.1);color:var(--red);padding:2px 9px;border-radius:4px;font-size:0.78rem;}
+    .tag-m{display:inline-block;background:rgba(0,212,255,0.1);color:var(--accent);padding:2px 9px;border-radius:4px;font-size:0.78rem;}
+    /* Who cards */
+    .who-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0;}
+    .who-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;}
+    .who-card h3{font-size:0.9rem;font-weight:700;margin-bottom:0.4rem;}
+    .who-card p{font-size:0.82rem;color:var(--text2);line-height:1.65;}
+    /* Checklist */
+    .checklist{list-style:none;display:flex;flex-direction:column;gap:0.55rem;margin:1rem 0;}
+    .checklist li{display:flex;align-items:flex-start;gap:0.75rem;font-size:0.9rem;color:var(--text2);}
+    .checklist li::before{content:'✓';color:var(--accent);font-family:'Space Mono',monospace;font-size:0.78rem;flex-shrink:0;margin-top:0.18rem;}
+    /* Tip */
+    .tip{background:var(--accent-dim);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;padding:1rem 1.25rem;margin:1.25rem 0;font-size:0.88rem;color:var(--text2);line-height:1.7;}
+    .tip strong{color:var(--accent);}
+    /* CTA */
+    .cta-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;}
+    .btn-primary{display:inline-flex;align-items:center;gap:0.5rem;background:var(--accent);color:#000;padding:13px 26px;border-radius:6px;font-weight:700;font-size:0.9rem;text-decoration:none;box-shadow:0 0 22px var(--accent-glow);transition:all 0.2s;}
+    .btn-primary:hover{transform:translateY(-2px);}
+    .btn-outline{display:inline-flex;align-items:center;gap:0.5rem;background:transparent;color:var(--text);padding:13px 26px;border-radius:6px;font-weight:500;font-size:0.9rem;text-decoration:none;border:1px solid var(--border);transition:all 0.2s;}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+    /* Page nav */
+    .page-nav{display:flex;justify-content:space-between;align-items:center;padding:2rem 0;border-top:1px solid var(--border);margin-top:2rem;flex-wrap:wrap;gap:1rem;}
+    .page-nav a{color:var(--text2);text-decoration:none;font-size:0.88rem;transition:color 0.2s;}
+    .page-nav a:hover{color:var(--accent);}
+    footer{border-top:1px solid var(--border);padding:2.5rem 0;position:relative;z-index:1;}
+    
+    
+    .footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;}
+    .footer-links a{font-size:0.82rem;color:var(--text3);text-decoration:none;transition:color 0.2s;}
+    .footer-links a:hover{color:var(--accent);}
+    
+    
+    
+    @media(max-width:680px){.who-cards{grid-template-columns:1fr;}.cmp-table{font-size:0.8rem;}.nav-links{display:none;}}
+
+    .verdict{background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:1.75rem 2rem;margin-bottom:2.5rem;}
+    .verdict h2{font-size:1.05rem;font-weight:800;color:var(--accent);margin-bottom:0.75rem;}
+    .verdict p{color:var(--text2);font-size:0.93rem;line-height:1.85;}.verdict strong{color:var(--text);}
+    .sec{margin-bottom:2.5rem;}
+    .sec h2{font-size:1.15rem;font-weight:800;margin-bottom:1rem;padding-bottom:0.7rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.75rem;}
+    .sec-badge{font-family:"Space Mono",monospace;font-size:0.66rem;color:var(--accent);background:var(--accent-dim);border:1px solid var(--border);padding:3px 10px;border-radius:20px;}
+    .prose{color:var(--text2);font-size:0.92rem;line-height:1.9;}.prose p{margin-bottom:0.85rem;}.prose strong{color:var(--text);}.prose a{color:var(--accent);text-decoration:none;}
+    .cmp-table{width:100%;border-collapse:collapse;font-size:0.87rem;margin:1.25rem 0;}
+    .cmp-table th{text-align:left;padding:10px 14px;font-weight:600;border-bottom:2px solid var(--border);}
+    .cmp-table th.col-a{color:var(--text2);}.cmp-table th.col-b{color:var(--accent);}
+    .cmp-table td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--text2);vertical-align:middle;}
+    .cmp-table tr:last-child td{border-bottom:none;}
+    .cmp-table td:first-child{color:var(--text3);font-size:0.8rem;white-space:nowrap;}
+    .cmp-table td.col-b{color:var(--text);}
+    .tag-y{display:inline-block;background:rgba(0,230,118,0.1);color:#00e676;padding:2px 8px;border-radius:4px;font-size:0.77rem;}
+    .tag-n{display:inline-block;background:rgba(255,77,109,0.1);color:#ff4d6d;padding:2px 8px;border-radius:4px;font-size:0.77rem;}
+    .who-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0;}
+    .who-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;}
+    .who-card h3{font-size:0.88rem;font-weight:700;margin-bottom:0.4rem;}.who-card p{font-size:0.82rem;color:var(--text2);line-height:1.65;}
+    .notice{background:rgba(255,77,109,0.07);border:1px solid rgba(255,77,109,0.2);border-left:3px solid #ff4d6d;border-radius:6px;padding:0.9rem 1.2rem;margin:1.25rem 0;font-size:0.87rem;color:var(--text2);line-height:1.7;}
+    .cta-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;}
+    .btn-p{display:inline-flex;align-items:center;gap:0.5rem;background:var(--accent);color:#000;padding:12px 24px;border-radius:6px;font-weight:700;font-size:0.88rem;text-decoration:none;box-shadow:0 0 20px var(--accent-glow);transition:all 0.2s;}
+    .btn-p:hover{transform:translateY(-2px);}
+    .btn-o{display:inline-flex;align-items:center;gap:0.5rem;background:transparent;color:var(--text);padding:12px 24px;border-radius:6px;font-weight:500;font-size:0.88rem;text-decoration:none;border:1px solid var(--border);transition:all 0.2s;}
+    .btn-o:hover{border-color:var(--accent);color:var(--accent);}
+    .page-nav{display:flex;justify-content:space-between;padding:2rem 0;border-top:1px solid var(--border);margin-top:2rem;flex-wrap:wrap;gap:1rem;}
+    .page-nav a{color:var(--text2);text-decoration:none;font-size:0.87rem;transition:color 0.2s;}.page-nav a:hover{color:var(--accent);}
+    @media(max-width:680px){.who-grid{grid-template-columns:1fr;}.cmp-table{font-size:0.78rem;}.nav-links{display:none;}}
+    .page-header{padding:120px 0 52px;text-align:center;}
+    .page-header h1{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:900;line-height:1.15;margin-bottom:1rem;}
+    .page-header p{color:var(--text2);font-size:1rem;max-width:600px;margin:0 auto;line-height:1.8;}
+    .page-label{font-family:"Space Mono",monospace;font-size:0.68rem;color:var(--accent);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:1rem;display:block;}
+    .content{padding-bottom:80px;}
+  
+    footer { border-top: 1px solid var(--border); padding: 3rem 0 2rem; position: relative; z-index: 1; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .footer-logo { font-family: 'Space Mono', monospace; color: var(--accent); font-size: 1rem; }
+    .footer-nav { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-nav a { font-size: 0.83rem; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--accent); }
+    .eco-links { display: flex; gap: 0.75rem; }
+    .eco-link { font-size: 0.78rem; color: var(--text3); text-decoration: none; padding: 4px 12px; border: 1px solid var(--text3); border-radius: 4px; transition: all 0.2s; }
+    .eco-link:hover { color: var(--accent); border-color: var(--accent); }
+    .footer-copy { font-size: 0.78rem; color: var(--text3); text-align: center; }
+
+  </style>
+<link href="https://qclawhub.net/qclaw-vs-openclaw.html" rel="canonical"/><link href="https://qclawhub.net/qclaw-vs-openclaw.html" hreflang="zh-CN" rel="alternate"/><link href="https://qclawhub.net/en/qclaw-vs-openclaw.html" hreflang="en" rel="alternate"/><link href="https://qclawhub.net/qclaw-vs-openclaw.html" hreflang="x-default" rel="alternate"/><link href="/favicon.ico" rel="icon" sizes="32x32" type="image/x-icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" type="image/png"/><link href="/site.webmanifest" rel="manifest"/><meta content="QClaw是腾讯封装的一键安装版，OpenClaw是需要命令行的开源原版。本文从安装难度、微信接入、Skill安全、适用人群4个维度详细对比，帮你判断该选哪个。" property="og:description"/><meta content="https://qclawhub.net/assets/og-cover.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="QClaw vs OpenClaw：两者有什么区别？该选哪个？ | QClaw Hub" name="twitter:title"/><meta content="QClaw是腾讯封装的一键安装版，OpenClaw是需要命令行的开源原版。本文从安装难度、微信接入、Skill安全、适用人群4个维度详细对比，帮你判断该选哪个。" name="twitter:description"/><meta content="https://qclawhub.net/assets/og-cover.jpg" name="twitter:image"/></head>
+<body>
+<div class="bg-grid"></div>
+<nav>
+<div class="nav-inner">
+<a class="nav-logo" href="/">QClaw<span>Hub.net</span></a>
+<ul class="nav-links"><li><a href="/what-is-qclaw.html">是什么</a></li><li><a href="/getting-started.html">快速开始</a></li><li><a href="/guide.html">指南</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/use-cases.html">场景</a></li><li><a href="/links.html">资源</a></li></ul>
+<a class="nav-btn" href="https://qclaw.qq.com/">立即下载</a>
+<div id="langMenu-q" style="position:relative;display:inline-block;margin-left:0.5rem;"><button onclick="document.getElementById('langDrop-q').style.display=document.getElementById('langDrop-q').style.display==='block'?'none':'block'" style="font-family:'Space Mono',monospace;font-size:0.73rem;background:var(--accent-dim);color:var(--accent);border:1px solid var(--border);padding:6px 14px;border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:4px;">🌐 中文 <span style="font-size:0.6rem;">▾</span></button><div id="langDrop-q" style="display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;min-width:110px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,0.4);"><a href="/" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--accent);text-decoration:none;background:var(--accent-dim);">🇨🇳 中文</a><a href="/en/qclaw-vs-openclaw.html" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--text2);text-decoration:none;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text2)'">🇬🇧 English</a></div></div><script>document.addEventListener('click',function(e){var m=document.getElementById('langMenu-q');if(m&&!m.contains(e.target)){var d=document.getElementById('langDrop-q');if(d)d.style.display='none';}});</script>
+</div>
+</nav>
+<div class="container">
+<div class="page-header">
+<span class="page-label">// 版本对比</span>
+<h1>QClaw vs OpenClaw<br/>两者有什么区别？</h1>
+<p>一个是开源原版框架，一个是腾讯产品化封装版。底层相同，体验差距很大。这页帮你快速判断该选哪个。</p>
+</div>
+<div class="content">
+<div class="verdict">
+<h2>🎯 结论先说</h2>
+<p>
+<strong>普通用户、微信重度用户、不懂命令行</strong>——选 <strong>QClaw</strong>，双击安装包，扫码绑定微信，10分钟可以用起来。<br/><br/>
+<strong>开发者、想完全自定义模型和配置、需要服务器部署</strong>——选 <strong>OpenClaw</strong> 原版，灵活度最高。<br/><br/>
+        两者底层是同一套框架，功能本质相同，区别在于：谁来处理复杂的环境配置、模型接入和安全审查。
+      </p>
+</div>
+<div class="sec">
+<h2><span class="sec-badge">背景</span> 两者是什么关系</h2>
+<div class="prose">
+<p><strong>OpenClaw</strong> 是 2026 年初爆火的开源 AI 助手框架，由开发者发布在 GitHub 上，允许任何人在此基础上二次开发。它能让 AI 大模型真正"操控"你的电脑——打开文件、操控浏览器、执行命令，而不只是聊天回复。</p>
+<p>原版 OpenClaw 需要用命令行安装 Node.js 环境、手动配置模型 API Key，对普通用户门槛较高。</p>
+<p><strong>QClaw</strong> 是腾讯电脑管家基于 OpenClaw 做的产品化封装：把安装环境、模型接入、界面中文化全部内置打包，同时增加了原版没有的<strong>微信/QQ 直连</strong>能力。普通用户无需任何命令行操作。</p>
+<p>用一个比喻：OpenClaw 是发动机，QClaw 是腾讯帮你装好发动机、配好方向盘、连上导航的整车。</p>
+</div>
+</div>
+<div class="sec">
+<h2><span class="sec-badge">详细对比</span> 12个维度全面比较</h2>
+<table class="cmp-table">
+<thead><tr><th>对比项</th><th class="col-a">OpenClaw 原版</th><th class="col-b">QClaw（腾讯封装）</th></tr></thead>
+<tbody>
+<tr><td>安装方式</td><td>命令行，需 Node.js 环境</td><td class="col-b"><span class="tag-y">双击安装包，无需命令行</span></td></tr>
+<tr><td>上手时间</td><td>新手通常 30 分钟～数小时</td><td class="col-b"><span class="tag-y">官方说 10 分钟内</span></td></tr>
+<tr><td>微信接入</td><td><span class="tag-n">不支持</span></td><td class="col-b"><span class="tag-y">原生支持，扫码绑定</span></td></tr>
+<tr><td>QQ 接入</td><td><span class="tag-n">不支持</span></td><td class="col-b"><span class="tag-y">支持</span></td></tr>
+<tr><td>内置模型</td><td>需自备 API Key</td><td class="col-b"><span class="tag-y">内置 Kimi/MiniMax/DeepSeek</span></td></tr>
+<tr><td>Skill 安全</td><td>直接安装，无扫描</td><td class="col-b"><span class="tag-y">安装前自动扫描危险操作</span></td></tr>
+<tr><td>中文界面</td><td>英文为主，需手动配置</td><td class="col-b"><span class="tag-y">强制中文回复，自动配国内镜像</span></td></tr>
+<tr><td>Skill 搜索</td><td>英文生态为主</td><td class="col-b"><span class="tag-y">支持中文搜索，优先国内 Skill</span></td></tr>
+<tr><td>数据存储</td><td>本地</td><td class="col-b">本地</td></tr>
+<tr><td>可定制程度</td><td><span class="tag-y">完全开放，代码级自定义</span></td><td>在 QClaw 框架内自定义</td></tr>
+<tr><td>模型自由度</td><td><span class="tag-y">任意模型，自备 Key</span></td><td>内置模型为主，支持自定义 API</td></tr>
+<tr><td>适合人群</td><td>开发者、极客</td><td class="col-b"><span class="tag-y">普通用户、微信重度用户</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="sec">
+<h2><span class="sec-badge">适合谁</span> 对号入座</h2>
+<div class="who-grid">
+<div class="who-card">
+<h3>选 OpenClaw，如果你——</h3>
+<p>懂命令行 · 有自己的 API Key · 想接入海外模型 · 需要在服务器或虚拟机部署 · 想完全自定义配置 · 极客玩法优先</p>
+</div>
+<div class="who-card" style="border-color:var(--accent)">
+<h3>选 QClaw，如果你——</h3>
+<p>不懂命令行 · 想用微信/QQ 远程控制电脑 · 在乎中文体验 · 不想折腾 API 配置 · 想要安全扫描的 Skill 生态</p>
+</div>
+</div>
+</div>
+<div class="sec">
+<h2><span class="sec-badge">注意事项</span> 使用前需要了解</h2>
+<div class="prose">
+<p><strong>关于权限安全：</strong>无论哪个版本，AI 助手都有较高的系统权限，能读写文件、操控浏览器。多位安全研究者建议不要在存有重要商业数据的主机上直接部署，建议用备用机或虚拟机隔离运行。</p>
+<p><strong>关于 QClaw 内测：</strong>QClaw 目前处于邀请制内测阶段，具体功能和开放节奏以腾讯官方公告为准。本站内容仅供参考，实际体验以使用时版本为准。</p>
+<p><strong>关于费用：</strong>QClaw 内测期间默认模型 Token 免费，但内置模型的可用性和定价以腾讯官方说明为准，后续可能调整。OpenClaw 本身开源免费，模型 API 费用需自行承担。</p>
+</div>
+<div class="notice">⚠️ 本站为民间社区整理站，非腾讯或 OpenClaw 官方，内容以真实用户经验整理为主。具体功能能力请以官方版本实际表现为准。</div>
+</div>
+<div class="cta-row">
+<a class="btn-p" href="https://qclaw.qq.com/">前往 QClaw 官网 →</a>
+<a class="btn-o" href="/getting-started.html">QClaw 快速上手</a>
+<a class="btn-o" href="/faq.html">常见问题 FAQ</a>
+</div>
+<div class="page-nav">
+<a href="/what-is-qclaw.html">← QClaw 是什么</a>
+<a href="/guide.html">使用指南 →</a>
+</div>
+</div>
+</div>
+<footer>
+<div class="container">
+<div class="footer-inner">
+<div class="footer-logo">QClawHub.net</div>
+<ul class="footer-nav"><li><a href="/">首页</a></li><li><a href="/what-is-qclaw.html">是什么</a></li><li><a href="/getting-started.html">快速开始</a></li><li><a href="/guide.html">使用指南</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/use-cases.html">使用场景</a></li><li><a href="/links.html">资源入口</a></li><li><a href="/qclaw-vs-openclaw.html">对比 OpenClaw</a></li><li><a href="/common-mistakes.html">避坑指南</a></li><li><a href="/updates.html">更新动态</a></li><li><a href="/about-qclawhub.html">关于本站</a></li><li><a href="/contact.html">联系我们</a></li></ul><div class="eco-links"><a class="eco-link" href="https://duclawhub.com">DuClaw →</a><a class="eco-link" href="https://arkclawhub.com">ArkClaw →</a></div>
+</div>
+<p class="footer-copy">© 2026 QClaw Hub · 民间社区整理，非官方站点 · 最后更新：2026年3月</p>
+<p style="font-size:0.75rem;color:var(--text3);text-align:center;margin-top:0.5rem;">内容基于公开信息与实际使用场景整理，具体能力以产品实际版本为准。</p></div>
+</footer>
+</body></html>

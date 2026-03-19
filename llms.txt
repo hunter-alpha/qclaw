@@ -1,0 +1,31 @@
+# QClaw Hub
+> Chinese community resource for QClaw, Tencent's locally-deployed AI assistant based on OpenClaw
+
+This site is an independent community resource, not affiliated with any Claw product company.
+Content is in Chinese (Simplified) with English pages under /en/.
+
+## Key pages
+
+- [Home](https://qclawhub.net/): Overview and navigation hub
+- [What is QClaw](https://qclawhub.net/what-is-qclaw.html): Definition, features, and who it is for
+- [Quick Start](https://qclawhub.net/getting-started.html): Step-by-step setup guide
+- [Usage Guide](https://qclawhub.net/guide.html): Complete usage instructions
+- [FAQ](https://qclawhub.net/faq.html): Frequently asked questions
+- [Use Cases](https://qclawhub.net/use-cases.html): Real-world usage scenarios
+- [Common Mistakes](https://qclawhub.net/common-mistakes.html): Troubleshooting and pitfalls
+
+## English pages
+
+- [English Home](https://qclawhub.net/en/index.html)
+- [What is QClaw (EN)](https://qclawhub.net/en/what-is-qclaw.html)
+- [Quick Start (EN)](https://qclawhub.net/en/getting-started.html)
+- [FAQ (EN)](https://qclawhub.net/en/faq.html)
+
+## About this site
+
+Maintained by the QClaw Baidu Tieba moderator and Weibo super-topic host.
+Last updated: March 2026
+
+## Sitemap
+
+https://qclawhub.net/sitemap.xml

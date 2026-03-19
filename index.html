@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QClaw Hub · QClaw教程与资源入口</title>
+<meta content="QClawHub 提供 QClaw 是什么、快速开始、FAQ、使用场景、资源入口与常见问题，帮助用户更快理解和使用 QClaw。" name="description"/>
+<meta content="QClaw,腾讯QClaw,QClaw教程,QClaw本地部署,QClaw微信接入,龙虾AI,本地养虾,QClaw帖吧,QClaw超话" name="keywords"/>
+<meta content="index, follow" name="robots"/>
+<meta content="QClaw Hub · QClaw教程与资源入口" property="og:title"/>
+<meta content="本地部署、微信接入、Skill推荐一站搞定。帖吧吧主 &amp; 超话主持人运营。" property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://qclawhub.net/" property="og:url"/>
+<meta content="codeva-2AcvlnLOX5" name="baidu-site-verification"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg: #050c18; --bg2: #071221; --surface: #0d1f35; --surface2: #112740;
+      --accent: #00d4ff; --accent-dim: rgba(0,212,255,0.12); --accent-glow: rgba(0,212,255,0.3);
+      --text: #e8f4fc; --text2: #7fa8c4; --text3: #3d6880;
+      --border: rgba(0,212,255,0.14); --green: #00e676; --red: #ff4d6d;
+      --max: 1100px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Noto Sans SC', sans-serif; line-height: 1.7; overflow-x: hidden; }
+
+    /* Grid overlay */
+    .bg-grid { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 30%, transparent 80%);
+    }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px;
+      background: rgba(5,12,24,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-inner { width: 100%; max-width: var(--max); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Space Mono', monospace; font-size: 1.05rem; color: var(--accent); text-decoration: none; letter-spacing: 0.04em; }
+    .nav-logo span { color: var(--text2); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--text2); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-btn { font-family: 'Space Mono', monospace; font-size: 0.75rem; background: var(--accent-dim); color: var(--accent); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; }
+
+    /* CONTAINER */
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
+
+    /* HERO */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 2rem 80px; overflow: hidden; }
+    .hero-glow { position: absolute; width: 800px; height: 800px; background: radial-gradient(circle, rgba(0,212,255,0.07) 0%, transparent 65%); top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--border); background: var(--accent-dim); padding: 5px 16px; border-radius: 20px; margin-bottom: 2rem; }
+    .hero h1 { font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub { font-size: 1.1rem; color: var(--text2); max-width: 560px; margin: 0 auto 2.5rem; line-height: 1.85; }
+    .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent); color: #000; padding: 14px 30px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; box-shadow: 0 0 28px var(--accent-glow); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 48px var(--accent-glow); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; color: var(--text); padding: 14px 30px; border-radius: 8px; font-weight: 500; font-size: 0.95rem; text-decoration: none; border: 1px solid var(--border); transition: all 0.2s; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-note { margin-top: 1rem; font-size: 0.78rem; color: var(--text3); }
+    .hero-stats { display: flex; gap: 0; justify-content: center; margin-top: 4rem; border-top: 1px solid var(--border); padding-top: 2.5rem; }
+    .stat { flex: 1; max-width: 180px; text-align: center; padding: 0 1.5rem; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: 'Space Mono', monospace; font-size: 1.8rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat-label { font-size: 0.78rem; color: var(--text3); margin-top: 0.25rem; }
+
+    /* SECTION */
+    section { position: relative; z-index: 1; }
+    .sec-wrap { padding: 80px 0; }
+    .sec-header { text-align: center; margin-bottom: 3.5rem; }
+    .sec-label { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .sec-title { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.75rem; }
+    .sec-desc { color: var(--text2); max-width: 500px; margin: 0 auto; }
+
+    /* FEATURES */
+    .features-bg { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .feat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; transition: all 0.25s; }
+    .feat-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,212,255,0.08); }
+    .feat-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+    .feat-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .feat-card p { font-size: 0.85rem; color: var(--text2); line-height: 1.7; }
+
+    /* HOW IT WORKS */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; position: relative; }
+    .steps::before { content: ''; position: absolute; top: 32px; left: calc(16.67% + 1rem); right: calc(16.67% + 1rem); height: 1px; background: var(--border); z-index: 0; }
+    .step { text-align: center; position: relative; z-index: 1; }
+    .step-num { width: 64px; height: 64px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 1.25rem; }
+    .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .step p { font-size: 0.84rem; color: var(--text2); line-height: 1.7; }
+
+    /* COMPARE */
+    .compare-bg { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .compare-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center; }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .compare-table th { text-align: left; padding: 10px 16px; background: var(--surface); color: var(--text2); font-weight: 500; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
+    .compare-table th.q-col { color: var(--accent); }
+    .compare-table td { padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text2); }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table td:first-child { color: var(--text3); font-size: 0.8rem; }
+    .tag-yes { display: inline-block; background: rgba(0,230,118,0.1); color: var(--green); padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; }
+    .tag-no { display: inline-block; background: rgba(255,77,109,0.1); color: var(--red); padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; }
+
+    /* CASES */
+    .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .case-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; }
+    .case-tag { font-family: 'Space Mono', monospace; font-size: 0.68rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; display: block; }
+    .case-icon { font-size: 1.5rem; margin-bottom: 0.75rem; display: block; }
+    .case-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .case-card p { font-size: 0.82rem; color: var(--text2); line-height: 1.65; }
+    .chat-bubble { margin-top: 1rem; padding: 0.75rem 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 0.78rem; color: var(--text2); line-height: 1.6; }
+    .chat-bubble .reply { color: var(--accent); margin-top: 0.4rem; }
+
+    /* TUTORIALS */
+    .tutorial-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .tutorial-item { display: flex; align-items: center; gap: 1.5rem; padding: 1.25rem 1.75rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: var(--text); transition: all 0.2s; }
+    .tutorial-item:hover { border-color: var(--accent); background: var(--surface2); }
+    .t-num { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--accent); min-width: 24px; }
+    .t-title { flex: 1; font-weight: 500; font-size: 0.92rem; }
+    .t-tag { font-size: 0.72rem; padding: 3px 10px; border-radius: 20px; background: var(--accent-dim); color: var(--accent); border: 1px solid var(--border); white-space: nowrap; }
+
+    /* SERVICE */
+    .service-bg { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .srv-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; }
+    .srv-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .srv-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .srv-card p { font-size: 0.84rem; color: var(--text2); line-height: 1.7; margin-bottom: 1rem; }
+    .wechat-pill { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent-dim); border: 1px solid var(--border); border-radius: 6px; padding: 8px 14px; font-size: 0.82rem; color: var(--text2); }
+    .wechat-pill strong { color: var(--accent); font-family: 'Space Mono', monospace; }
+
+    /* COMMUNITY */
+    .comm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; max-width: 640px; }
+    .comm-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 0.4rem; transition: all 0.2s; }
+    .comm-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .comm-icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+    .comm-name { font-weight: 700; font-size: 0.95rem; }
+    .comm-desc { font-size: 0.82rem; color: var(--text2); }
+    .comm-stat { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: var(--accent); margin-top: auto; padding-top: 0.875rem; border-top: 1px solid var(--border); }
+
+    /* CTA BANNER */
+    .cta-banner { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 3.5rem 3rem; text-align: center; }
+    .cta-banner h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 0.75rem; }
+    .cta-banner p { color: var(--text2); margin-bottom: 2rem; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 3rem 0 2rem; position: relative; z-index: 1; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .footer-logo { font-family: 'Space Mono', monospace; color: var(--accent); font-size: 1rem; }
+    .footer-nav { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-nav a { font-size: 0.83rem; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--accent); }
+    .eco-links { display: flex; gap: 0.75rem; }
+    .eco-link { font-size: 0.78rem; color: var(--text3); text-decoration: none; padding: 4px 12px; border: 1px solid var(--text3); border-radius: 4px; transition: all 0.2s; }
+    .eco-link:hover { color: var(--accent); border-color: var(--accent); }
+    .footer-copy { font-size: 0.78rem; color: var(--text3); text-align: center; }
+
+    /* CHOOSE */
+    .choose-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .choose-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; position: relative; transition: all 0.2s; }
+    .choose-card.rec { border-color: var(--accent); box-shadow: 0 0 32px rgba(0,212,255,0.07); }
+    .rec-badge { position: absolute; top: -12px; left: 1.5rem; background: var(--accent); color: #000; font-weight: 700; font-size: 0.68rem; padding: 3px 12px; border-radius: 12px; font-family: 'Space Mono', monospace; }
+    .choose-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .choose-card h3 { font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+    .choose-card p { font-size: 0.84rem; color: var(--text2); margin-bottom: 1rem; line-height: 1.7; }
+    .choose-for { font-size: 0.78rem; color: var(--text3); padding-top: 0.875rem; border-top: 1px solid var(--border); line-height: 1.7; }
+    .choose-for strong { color: var(--text2); display: block; margin-bottom: 0.2rem; }
+
+    @media (max-width: 900px) { .feat-grid, .steps, .case-grid, .service-grid, .choose-grid { grid-template-columns: 1fr 1fr; } .compare-layout { grid-template-columns: 1fr; gap: 2rem; } .hero-stats { flex-wrap: wrap; } }
+    @media (max-width: 600px) { .feat-grid, .steps, .case-grid, .service-grid, .choose-grid, .comm-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-content > * { animation: fadeUp 0.6s ease both; }
+    .hero-badge { animation-delay: 0.05s; } .hero h1 { animation-delay: 0.15s; } .hero-sub { animation-delay: 0.25s; } .hero-cta { animation-delay: 0.35s; } .hero-note { animation-delay: 0.4s; } .hero-stats { animation-delay: 0.45s; }
+  </style>
+<!-- Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-JHX7JYCPCM"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JHX7JYCPCM');
+  </script>
+<link href="https://qclawhub.net/" rel="canonical"/><link href="https://qclawhub.net/" hreflang="zh-CN" rel="alternate"/><link href="https://qclawhub.net/en/index.html" hreflang="en" rel="alternate"/><link href="https://qclawhub.net/" hreflang="x-default" rel="alternate"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"QClaw Hub","url":"https://qclawhub.net","logo":"https://qclawhub.net/assets/logo.png"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"QClaw Hub","url":"https://qclawhub.net","inLanguage":"zh-CN"}</script><link href="/favicon.ico" rel="icon" sizes="32x32" type="image/x-icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" type="image/png"/><link href="/site.webmanifest" rel="manifest"/><meta content="https://qclawhub.net/assets/og-cover.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="QClaw Hub · QClaw教程与资源入口" name="twitter:title"/><meta content="QClawHub 提供 QClaw 是什么、快速开始、FAQ、使用场景、资源入口与常见问题，帮助用户更快理解和使用 QClaw。" name="twitter:description"/><meta content="https://qclawhub.net/assets/og-cover.jpg" name="twitter:image"/></head>
+<body>
+<div class="bg-grid"></div>
+<!-- NAV -->
+<nav>
+<div class="nav-inner">
+<a class="nav-logo" href="/">QClaw<span>Hub.net</span></a>
+<ul class="nav-links"><li><a href="/what-is-qclaw.html">是什么</a></li><li><a href="/getting-started.html">快速开始</a></li><li><a href="/guide.html">指南</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/use-cases.html">场景</a></li><li><a href="/links.html">资源</a></li></ul>
+<a class="nav-btn" href="https://qclaw.qq.com/">立即下载</a>
+<div id="langMenu-q" style="position:relative;display:inline-block;margin-left:0.5rem;">
+<button onclick="document.getElementById('langDrop-q').style.display=document.getElementById('langDrop-q').style.display==='block'?'none':'block'" style="font-family:'Space Mono',monospace;font-size:0.73rem;background:var(--accent-dim);color:var(--accent);border:1px solid var(--border);padding:6px 14px;border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:4px;">🌐 中文 <span style="font-size:0.6rem;">▾</span></button>
+<div id="langDrop-q" style="display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;min-width:110px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+<a href="/" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--accent);text-decoration:none;background:var(--accent-dim);">🇨🇳 中文</a>
+<a href="/en/index.html" onmouseout="this.style.color='var(--text2)'" onmouseover="this.style.color='var(--accent)'" style="display:block;padding:10px 16px;font-size:0.82rem;color:var(--text2);text-decoration:none;">🇬🇧 English</a>
+</div>
+</div>
+<script>document.addEventListener('click',function(e){var m=document.getElementById('langMenu-q');if(m&&!m.contains(e.target)){var d=document.getElementById('langDrop-q');if(d)d.style.display='none';}});</script>
+</div>
+</nav>
+<!-- HERO -->
+<div class="hero" id="home">
+<div class="hero-glow"></div>
+<div class="hero-content">
+<div class="hero-badge">🦞 腾讯 QClaw · 龙虾生态</div>
+<h1>把 AI 养在<br/><em>微信</em>里，随叫随到</h1>
+<p class="hero-sub">QClaw Hub 是腾讯QClaw中文教程与资源导航站。安装教程、本地部署、Skill包——你需要的都在这里。由帖吧吧主 &amp; 微博超话主持人持续维护，内容真实可信。</p>
+<div class="hero-cta">
+<a class="btn-primary" href="https://qclaw.qq.com/">🦞 下载 QClaw →</a>
+<a class="btn-outline" href="#how">三步上手指南</a>
+</div>
+<p class="hero-note">腾讯电脑管家出品 · Windows &amp; Mac · 邀请制内测中</p>
+<div class="hero-stats">
+<div class="stat"><span class="stat-num">#1</span><span class="stat-label">QClaw 帖吧吧主</span></div>
+<div class="stat"><span class="stat-num">超话</span><span class="stat-label">微博主持人</span></div>
+<div class="stat"><span class="stat-num">全本地</span><span class="stat-label">数据不出你电脑</span></div>
+</div>
+</div>
+</div>
+<!-- FEATURES -->
+<section class="features-bg" id="features">
+<div class="container">
+<div class="sec-wrap">
+<div class="sec-header">
+<p class="sec-label">// 核心特性</p>
+<h2 class="sec-title">为什么选 QClaw？</h2>
+<p class="sec-desc">腾讯深度本地化，三大核心优势解决中国用户痛点。</p>
+</div>
+<div class="feat-grid">
+<div class="feat-card"><span class="feat-icon">💬</span><h3>微信 / QQ 直接接入</h3><p>直接关联微信，零配置，随时随地通过微信发消息让龙虾帮你干活，不用开电脑。</p></div>
+<div class="feat-card"><span class="feat-icon">🏠</span><h3>本地部署，数据不出门</h3><p>你的对话、记忆、文件全部存在本地，不上传腾讯服务器。隐私完全在你手里。</p></div>
+<div class="feat-card"><span class="feat-icon">⚡</span><h3>一键安装，小白也能上手</h3><p>官方提供 Windows &amp; Mac 安装包，无需命令行，下载即装，10分钟搞定全程。</p></div>
+<div class="feat-card"><span class="feat-icon">🧠</span><h3>持续记忆，越养越聪明</h3><p>记住你的偏好和习惯，持续学习你的工作方式，从通用助手进化为你的专属龙虾。</p></div>
+<div class="feat-card"><span class="feat-icon">⚙️</span><h3>直接操控文件和浏览器</h3><p>不只是聊天，可以帮你打开文件、整理桌面、浏览网页、发邮件——真正干活。</p></div>
+<div class="feat-card"><span class="feat-icon">🔧</span><h3>丰富 Skill 生态</h3><p>支持 ClawHub、GitHub 等 Skill 市场，效率、写作、代码、自媒体 Skill 随取随用。</p></div>
+</div>
+</div>
+</div>
+</section>
+<!-- HOW IT WORKS -->
+<section id="how">
+<div class="container">
+<div class="sec-wrap">
+<div class="sec-header">
+<p class="sec-label">// HOW IT WORKS</p>
+<h2 class="sec-title">三步上手</h2>
+<p class="sec-desc">从下载到开始干活，几分钟即可走通。</p>
+</div>
+<div class="steps">
+<div class="step"><div class="step-num">📥</div><h3>下载安装</h3><p>支持 Mac &amp; Windows，一键安装，无需配置环境，官方直链下载。</p></div>
+<div class="step"><div class="step-num">📱</div><h3>扫码绑定微信</h3><p>打开 QClaw 扫码关联微信，立即完成绑定，随时随地远程发指令。</p></div>
+<div class="step"><div class="step-num">🚀</div><h3>发指令，开干</h3><p>通过微信或电脑发消息，QClaw 立刻帮你执行任务，真正替你干活。</p></div>
+</div>
+<div style="text-align:center; margin-top: 3rem;">
+<a class="btn-primary" href="https://qclaw.qq.com/">立即下载 QClaw →</a>
+</div>
+</div>
+</div>
+</section>
+<!-- COMPARE -->
+<section class="compare-bg" id="compare">
+<div class="container">
+<div class="sec-wrap">
+<div class="compare-layout">
+<div>
+<p class="sec-label">// 版本对比</p>
+<h2 class="sec-title">QClaw vs<br/>OpenClaw 原版</h2>
+<p style="color:var(--text2); margin-bottom:2rem; font-size:0.9rem; line-height:1.8;">腾讯基于OpenClaw深度本地化，重点解决语言、接入、隐私三大中国用户痛点。</p>
+<a class="btn-primary" href="https://qclaw.qq.com/">前往官方下载 →</a>
+</div>
+<table class="compare-table">
+<thead><tr><th>对比项</th><th>OpenClaw 原版</th><th class="q-col">QClaw 腾讯版</th></tr></thead>
+<tbody>
+<tr><td>界面语言</td><td>英文为主</td><td><span class="tag-yes">中文优先</span></td></tr>
+<tr><td>微信/QQ接入</td><td><span class="tag-no">不支持</span></td><td><span class="tag-yes">原生支持</span></td></tr>
+<tr><td>本地部署</td><td>需手动配置</td><td><span class="tag-yes">一键安装</span></td></tr>
+<tr><td>数据隐私</td><td>部分云端</td><td><span class="tag-yes">全本地</span></td></tr>
+<tr><td>持续记忆</td><td><span class="tag-no">有限</span></td><td><span class="tag-yes">深度学习</span></td></tr>
+<tr><td>中文社区</td><td><span class="tag-no">基本没有</span></td><td><span class="tag-yes">QClaw Hub</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<!-- USE CASES -->
+<section id="cases">
+<div class="container">
+<div class="sec-wrap">
+<div class="sec-header">
+<p class="sec-label">// 真实场景</p>
+<h2 class="sec-title">QClaw 能帮你做什么？</h2>
+<p class="sec-desc">微信发一句话，龙虾帮你搞定。</p>
+</div>
+<div class="case-grid">
+<div class="case-card"><span class="case-tag">💬 微信远程</span><span class="case-icon">💻</span><h3>远程操控电脑文件</h3><p>不带电脑也能改文档、整理桌面、查数据。</p><div class="chat-bubble">帮我打开桌面的"Q3报告.xlsx"，把第3列求和<div class="reply">✅ Q3总销售额 ¥2,847,600，已保存！</div></div></div>
+<div class="case-card"><span class="case-tag">⏰ 定时提醒</span><span class="case-icon">☀️</span><h3>每日天气定时推送</h3><p>自动推送天气和穿衣建议，设置一次永久执行。</p><div class="chat-bubble">帮我设置每天早上8点推送天气<div class="reply">✅ 已设置！🌤 明天晴，23°C，薄外套～</div></div></div>
+<div class="case-card"><span class="case-tag">🦞 养虾记忆</span><span class="case-icon">🧠</span><h3>越养越懂你</h3><p>记住你的邮件风格、工作习惯，持续成长进化。</p><div class="chat-bubble">以后帮我写的邮件都用正式语气<div class="reply">🦞 收到！邮件风格已更新，持续进化中～</div></div></div>
+</div>
+</div>
+</div>
+</section>
+<!-- TUTORIALS -->
+<section class="features-bg" id="tutorials">
+<div class="container">
+<div class="sec-wrap">
+<div class="sec-header">
+<p class="sec-label">// 教程库</p>
+<h2 class="sec-title">新手从这里走通</h2>
+<p class="sec-desc">由帖吧吧主整理，覆盖安装到进阶。教程上线中，遇到问题可先去 Claude 提问。</p>
+</div>
+<div class="tutorial-list">
+<a class="tutorial-item" href="/tutorials/qclaw-wechat-setup.html"><span class="t-num">01</span><span class="t-title">QClaw 微信接入全流程：扫码绑定到远程控制电脑</span><span class="t-tag">核心功能</span></a>
+<a class="tutorial-item" href="/tutorials/qclaw-skills-guide.html"><span class="t-num">02</span><span class="t-title">QClaw Skill 安装与推荐指南：从 SkillHub 快速扩展能力</span><span class="t-tag">Skill 推荐</span></a>
+<a class="tutorial-item" href="/tutorials/qclaw-common-errors.html"><span class="t-num">03</span><span class="t-title">QClaw 常见报错与解决方案：安装失败、微信断联、任务出错</span><span class="t-tag">排障</span></a>
+<a class="tutorial-item" href="/guide.html"><span class="t-num">04</span><span class="t-title">QClaw 新手总指南：从下载安装到场景选型一次走通</span><span class="t-tag">新手必看</span></a>
+<a class="tutorial-item" href="/faq.html"><span class="t-num">05</span><span class="t-title">QClaw 常见问题 FAQ：账号、权限、技能包与更新节奏</span><span class="t-tag">FAQ</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- CHOOSE -->
+<section id="choose">
+<div class="container">
+<div class="sec-wrap">
+<div class="sec-header">
+<p class="sec-label">// 怎么选</p>
+<h2 class="sec-title">哪种养虾方式适合你？</h2>
+<p class="sec-desc">三大厂商各有侧重，10秒判断。</p>
+</div>
+<div class="choose-grid">
+<div class="choose-card rec"><span class="rec-badge">推荐 本站</span><span class="choose-icon">🏠</span><h3>QClaw · 本地养虾</h3><p>数据不出家门，微信QQ直接联动，腾讯出品，一键安装。</p><div class="choose-for"><strong>适合你，如果——</strong>重度微信/QQ用户 · 在乎数据隐私 · 不想搞服务器</div></div>
+<div class="choose-card"><span class="choose-icon">📱</span><h3>DuClaw · 手机养虾</h3><p>百度出品，手机端体验最优，随时随地，无需电脑。</p><div class="choose-for"><strong>适合你，如果——</strong>主要用手机 · 百度系深度用户</div></div>
+<div class="choose-card"><span class="choose-icon">☁️</span><h3>ArkClaw · 云端养虾</h3><p>字节出品，云端托管，多设备同步，7×24稳定在线。</p><div class="choose-for"><strong>适合你，如果——</strong>需要多设备同步 · 追求稳定在线</div></div>
+</div>
+</div>
+</div>
+</section>
+<!-- SERVICE -->
+<section class="service-bg" id="service">
+<div class="container">
+<div class="sec-wrap">
+<div class="sec-header">
+<p class="sec-label">// 服务支持</p>
+<h2 class="sec-title">搞不定？我们来帮</h2>
+<p class="sec-desc">装机报错、不知道选哪个版本——直接找我们，省时省事。</p>
+</div>
+<div class="service-grid">
+<div class="srv-card"><span class="srv-icon">🛠️</span><h3>部署协助</h3><p>帮你选版本、避坑、配置环境、接入微信/QQ、测试首条工作流，一次搞定。</p><div class="wechat-pill">微信联系 <strong>QclawHQ</strong></div></div>
+<div class="srv-card"><span class="srv-icon">📦</span><h3>领取新手 Skill 包</h3><p>30个高频场景Skill提示词：效率、写作、内容采集、微信模板，装好即用。</p><div class="wechat-pill">微信联系 <strong>QclawHQ</strong></div></div>
+<div class="srv-card"><span class="srv-icon">🦞</span><h3>加入龙虾观察室</h3><p>生态资讯同步、版本更新第一手、Skill玩法每日分享，龙虾社群每天有新东西。</p><div class="wechat-pill">微信联系 <strong>QclawHQ</strong></div></div>
+</div>
+</div>
+</div>
+</section>
+<!-- COMMUNITY -->
+<section id="community">
+<div class="container">
+<div class="sec-wrap">
+<div class="sec-header">
+<p class="sec-label">// 社群</p>
+<h2 class="sec-title">加入龙虾社区</h2>
+<p class="sec-desc">帖吧与超话是目前最活跃的中文 QClaw 社区。</p>
+</div>
+<div class="comm-grid">
+<a class="comm-card" href="https://tieba.baidu.com/f?kw=qclaw"><span class="comm-icon">🏛️</span><span class="comm-name">QClaw 帖吧</span><span class="comm-desc">中文最大QClaw交流论坛，问题、教程、案例都在这里</span><span class="comm-stat">吧主运营 · 每日更新</span></a>
+<a class="comm-card" href="https://weibo.com/p/100808f456a254b68efd633edb8742e930faa0/super_index"><span class="comm-icon">🐦</span><span class="comm-name">微博超话</span><span class="comm-desc">QClaw超话主持人，动态资讯和官方活动第一时间同步</span><span class="comm-stat">超话主持人 · 实时资讯</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA -->
+<section>
+<div class="container" style="padding-bottom: 80px;">
+<div class="cta-banner">
+<h2>开始使用 QClaw</h2>
+<p>随时随地，微信一下，QClaw 帮你高效干活</p>
+<a class="btn-primary" href="https://qclaw.qq.com/">🦞 立即下载 QClaw →</a>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-inner">
+<div class="footer-logo">QClawHub.net</div>
+<ul class="footer-nav"><li><a href="/">首页</a></li><li><a href="/what-is-qclaw.html">是什么</a></li><li><a href="/getting-started.html">快速开始</a></li><li><a href="/guide.html">使用指南</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/use-cases.html">使用场景</a></li><li><a href="/links.html">资源入口</a></li><li><a href="/qclaw-vs-openclaw.html">对比 OpenClaw</a></li><li><a href="/common-mistakes.html">避坑指南</a></li><li><a href="/updates.html">更新动态</a></li><li><a href="/about-qclawhub.html">关于本站</a></li><li><a href="/contact.html">联系我们</a></li></ul><div class="eco-links"><a class="eco-link" href="https://duclawhub.com">DuClaw →</a><a class="eco-link" href="https://arkclawhub.com">ArkClaw →</a></div>
+</div>
+<p class="footer-copy">© 2026 QClaw Hub · 民间社区整理，非官方站点 · 最后更新：2026年3月</p>
+<p style="font-size:0.75rem;color:var(--text3);text-align:center;margin-top:0.5rem;">内容基于公开信息与实际使用场景整理，具体能力以产品实际版本为准。</p></div>
+</footer>
+</body>
+</html>
